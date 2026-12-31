@@ -5,6 +5,7 @@
 #
 # Signing needs the repository secret SIGNPATH_API_TOKEN. Without it the
 # installer is uploaded unsigned and the job says so; nothing else changes.
+# Supports manual workflow_dispatch on any branch.
 name: build
 on:
   push:
