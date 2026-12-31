@@ -10,11 +10,11 @@
 
 ### 中文
 
-- **关注提醒**：主窗口每天最多询问一次是否在 Instagram 上关注我们；打开链接后不再出现。
+- **关注提醒**：主窗口每天最多询问一次是否在 Instagram 上关注 @zclouddigitech 和 @shameerverse.ai；打开任一账号后不再出现。
 
 ### English
 
-- **Follow reminder**: the home window asks at most once a day whether you want to follow us on Instagram, and stops once you open the link.
+- **Follow reminder**: the home window asks at most once a day whether you want to follow @zclouddigitech and @shameerverse.ai on Instagram, and stops once you open either one.
 
 ---
 

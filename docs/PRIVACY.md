@@ -12,9 +12,9 @@ Z Drop is a modified version of nekodrop. Where this page says nekodrop, it also
 **Report bug** only opens the Z Drop GitHub Issues page in your browser. Nothing is uploaded. Issues are public, so check any log before you attach it.
 
 ## 关注提醒 / Follow reminder
-点击「关注我们」只会在浏览器中打开 Instagram 页面。提醒日期和是否点击只保存在本机的 `%LocalAppData%\nekodrop\follow.json`。
+点击账号按钮只会在浏览器中打开 Instagram 页面。提醒日期和是否点击只保存在本机的 `%LocalAppData%\nekodrop\follow.json`。
 
-**Follow us** only opens an Instagram page in your browser. The date of the reminder and whether you clicked it stay on this PC, in `%LocalAppData%\nekodrop\follow.json`.
+An account button only opens an Instagram page in your browser. The date of the reminder and whether you clicked it stay on this PC, in `%LocalAppData%\nekodrop\follow.json`.
 
 ## English
 

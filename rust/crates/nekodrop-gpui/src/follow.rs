@@ -2,14 +2,14 @@
 // Added for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Asks people who use Z Drop to follow Z Cloud Digitech. The question comes at
 //! most once a day while the home window is in front and no transfer runs, and
-//! never again once the link was opened. Nothing is sent: the date and the
+//! never again once one of the accounts was opened. Nothing is sent: the date and the
 //! answer stay in `follow.json` in the user's data folder.
 use super::*;
 use nekodrop_core::{l10n::L, persistence::AppPaths};
 use serde_json::json;
 use std::{cell::Cell, path::{Path, PathBuf}, rc::Rc, time::{Duration, SystemTime, UNIX_EPOCH}};
 
-const LINK: &str = "https://www.instagram.com/zclouddigitech/";
+const ACCOUNTS: [&str; 2] = ["zclouddigitech", "shameerverse.ai"];
 const DAY: u64 = 24 * 60 * 60;
 /// How long the home window must be in front and idle before the question.
 const SETTLE: Duration = Duration::from_secs(3);
@@ -71,10 +71,10 @@ impl Follow {
         self.shown = Some(now);
         write(self.file.as_deref(), self.shown, false);
         let (file, opened) = (self.file.clone(), self.opened.clone());
-        confirm::invite(cx, L::t("follow.ask"), L::t("follow.open"), move |cx| {
+        confirm::invite(cx, L::t("follow.ask"), ACCOUNTS, move |account, cx| {
             opened.set(true);
             write(file.as_deref(), Some(now), true);
-            cx.open_url(LINK);
+            cx.open_url(&format!("https://www.instagram.com/{account}/"));
         });
     }
 }
@@ -84,7 +84,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn asks_once_a_day_until_the_link_is_opened() {
+    fn asks_once_a_day_until_an_account_is_opened() {
         let now = 1_800_000_000;
         assert!(due(None, false, now));
         assert!(!due(Some(now), false, now + DAY - 1));

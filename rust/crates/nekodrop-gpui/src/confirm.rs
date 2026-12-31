@@ -18,14 +18,23 @@ const BODY_GAP: f32 = 17.;
 const MIN_H: f32 = 180.;
 const MAX_H: f32 = 480.;
 
+/// The row of account buttons an invitation has under its text.
+const ACCOUNTS: f32 = 46.;
+
 type OnOk = Box<dyn FnOnce(&mut App)>;
+
+/// A friendly request with account buttons instead of a question that needs an answer.
+struct Invite {
+    accounts: [&'static str; 2],
+    open: Box<dyn Fn(&'static str, &mut App)>,
+    opened: bool,
+}
 
 struct Confirm {
     standalone: bool,
     text: String,
     primary: String,
-    /// A friendly request instead of a question that needs an answer.
-    invite: bool,
+    invite: Option<Invite>,
     on_ok: Option<OnOk>,
     focus: FocusHandle,
     done: bool,
@@ -64,10 +73,10 @@ pub fn open(
         Some((placement::handle(owner), owner.bounds())),
         text.into(),
         primary_label.into(),
-        false,
-        Box::new(move |cx| {
+        None,
+        Some(Box::new(move |cx| {
             let _ = parent.update(cx, on_ok);
-        }),
+        })),
     );
 }
 
@@ -84,18 +93,20 @@ pub fn ask(
     for old in asked {
         let _ = old.update(cx, |c, w, _| c.cancel(w));
     }
-    show(cx, None, text.into(), primary_label.into(), false, Box::new(on_ok));
+    show(cx, None, text.into(), primary_label.into(), None, Some(Box::new(on_ok)));
     cx.activate(true);
 }
 
-/// A request the user can put off, with Later in place of Cancel.
+/// Invite the user to open one or both accounts. The window stays open until
+/// it is closed, so both can be opened.
 pub fn invite(
     cx: &mut App,
     text: impl Into<String>,
-    primary_label: impl Into<String>,
-    on_ok: impl FnOnce(&mut App) + 'static,
+    accounts: [&'static str; 2],
+    open: impl Fn(&'static str, &mut App) + 'static,
 ) {
-    show(cx, None, text.into(), primary_label.into(), true, Box::new(on_ok));
+    let invite = Invite { accounts, open: Box::new(open), opened: false };
+    show(cx, None, text.into(), L::t("dialog.confirm"), Some(invite), None);
 }
 
 fn show(
@@ -103,11 +114,12 @@ fn show(
     owner: Option<(isize, Bounds<Pixels>)>,
     text: String,
     primary: String,
-    invite: bool,
-    on_ok: OnOk,
+    invite: Option<Invite>,
+    on_ok: Option<OnOk>,
 ) {
     let text = thai::wrap(cx, text, BODY_W, 13.);
-    let height = height_for(cx, &text) as i32;
+    let extra = if invite.is_some() { ACCOUNTS } else { 0. };
+    let height = (height_for(cx, &text) + extra) as i32;
     let handle = owner.map_or(0, |(handle, _)| handle);
     let sz = size(px(WIDTH), px(height as f32));
     let screen = placement::target(WIDTH, height as f32, false).0;
@@ -147,7 +159,7 @@ fn show(
                     text,
                     primary,
                     invite,
-                    on_ok: Some(on_ok),
+                    on_ok,
                     focus,
                     done: false,
                 }
@@ -187,9 +199,13 @@ impl Render for Confirm {
     fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         crate::LABEL_INDEX.with(|n| n.set(0));
         let h = f32::from(w.viewport_size().height);
-        let pill = L::t(if self.invite { "follow.title" } else { "dialog.ask" });
+        let pill = L::t(if self.invite.is_some() { "follow.title" } else { "dialog.ask" });
         let pill_w = (text_w(w, &pill, 10.5, FontWeight::SEMIBOLD) + 14.).ceil();
-        let cancel = L::t(if self.invite { "update.later" } else { "set.cancel" });
+        let cancel = L::t(match &self.invite {
+            Some(i) if i.opened => "dialog.confirm",
+            Some(_) => "update.later",
+            None => "set.cancel",
+        });
         let cancel_w = (text_w(w, &cancel, 12., FontWeight::NORMAL) + 30.)
             .ceil()
             .max(80.);
@@ -199,11 +215,34 @@ impl Render for Confirm {
         let btn_h = 32.;
         let btn_y = h - FOOTER + 1. + (FOOTER - 1. - btn_h) / 2.;
         let ok_x = WIDTH - 16. - ok_w;
-        let cancel_x = ok_x - 8. - cancel_w;
-        let body_h = (h - BODY_TOP - BODY_GAP - FOOTER).max(0.);
+        let cancel_x = if self.invite.is_some() { WIDTH - 16. } else { ok_x - 8. } - cancel_w;
+        let extra = if self.invite.is_some() { ACCOUNTS } else { 0. };
+        let body_h = (h - BODY_TOP - BODY_GAP - FOOTER - extra).max(0.);
         let title_x = PAD_X + pill_w + 8.;
         let title_w = (WIDTH - 40. - title_x - 8.).max(0.);
         let primary = self.primary.clone();
+        let account_w = (BODY_W - 8.) / 2.;
+        let accounts = self.invite.iter().flat_map(|i| i.accounts).enumerate().map(|(n, account)| {
+            click(
+                button(
+                    PAD_X + n as f32 * (account_w + 8.),
+                    h - FOOTER - ACCOUNTS,
+                    account_w,
+                    btn_h,
+                    format!("@{account}"),
+                    true,
+                ),
+                4 + n,
+                cx,
+                move |s: &mut Self, _, cx| {
+                    if let Some(invite) = s.invite.as_mut() {
+                        invite.opened = true;
+                        (invite.open)(account, cx);
+                        cx.notify();
+                    }
+                },
+            )
+        }).collect::<Vec<_>>();
         div()
             .size_full()
             .relative()
@@ -269,11 +308,12 @@ impl Render for Confirm {
                 cx,
                 |s, w, _| s.cancel(w),
             ))
-            .child(click(
+            .when(self.invite.is_none(), |d| d.child(click(
                 button(ok_x, btn_y, ok_w, btn_h, primary, true),
                 3,
                 cx,
                 |s, w, cx| s.accept(w, cx),
-            ))
+            )))
+            .children(accounts)
     }
 }
