@@ -1,4 +1,4 @@
-# Publishes site/ to GitHub Pages.
+# Publishes site/ to GitHub Pages (custom domain: zdrop.zclouddigitech.in).
 name: pages
 on:
   push:
