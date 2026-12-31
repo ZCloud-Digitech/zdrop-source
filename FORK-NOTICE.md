@@ -19,6 +19,7 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `.github/ISSUE_TEMPLATE/new_card.yml`
 - `.github/workflows/build.yml`
 - `.github/workflows/release.yml`
+- `.github/workflows/verify.yml`
 - `CHANGELOG.md`
 - `README.md`
 - `app/NekoDrop.Core/Settings/Updater.cs`

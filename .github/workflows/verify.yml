@@ -1,3 +1,4 @@
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 # Cloud verification for nekodrop: keeps all Rust builds, tests, selftests, and
 # release-version/CHANGELOG checks in GitHub Actions instead of burning local SSDs.
 #
@@ -222,13 +223,19 @@ jobs:
             foreach ($c in ($env:CRATES.Trim() -split '\s+')) {
               $argsList += @('-p', $c)
             }
-            & cargo @argsList
+            & cargo @argsList 2>&1 | Tee-Object -Variable out
           } else {
             cargo test --manifest-path rust\Cargo.toml --locked `
               -p nekodrop-core -p nekodrop-desktop -p nekodrop-engine `
-              -p nekodrop-gpui -p nekodrop-win-platform -p nekodrop-win-shell
+              -p nekodrop-gpui -p nekodrop-win-platform -p nekodrop-win-shell 2>&1 | Tee-Object -Variable out
           }
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            # Shown on the run page, which needs no sign-in, unlike the full log.
+            $out | Select-String -Pattern '^error|\.\.\. FAILED|panicked at' -Context 0,4 | Select-Object -First 8 |
+              ForEach-Object { '::error::' + (($_.ToString() -split '\r?\n') -join '%0A') }
+          }
+          exit $code
 
       - name: Test AirDrop upload refusal and retry over loopback
         if: ${{ inputs.crates == '' }}

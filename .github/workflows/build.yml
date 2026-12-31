@@ -487,7 +487,15 @@ jobs:
       - name: Rust backend workspace tests
         if: github.ref != 'refs/heads/feat/rust-frontend-migration'
         shell: pwsh
-        run: cargo test --manifest-path rust\Cargo.toml --locked --workspace
+        run: |
+          cargo test --manifest-path rust\Cargo.toml --locked --workspace 2>&1 | Tee-Object -Variable out
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            # Shown on the run page, which needs no sign-in, unlike the full log.
+            $out | Select-String -Pattern '^error|\.\.\. FAILED|panicked at' -Context 0,4 | Select-Object -First 8 |
+              ForEach-Object { '::error::' + (($_.ToString() -split '\r?\n') -join '%0A') }
+          }
+          exit $code
       - name: Build native sample module
         shell: pwsh
         run: cargo build --locked --manifest-path rust/Cargo.toml -p nekodrop-transfer --example folder-drop

@@ -83,7 +83,7 @@ impl Follow {
 mod tests {
     use super::*;
 
-    #[test]
+    #[::core::prelude::v1::test]
     fn asks_once_a_day_until_an_account_is_opened() {
         let now = 1_800_000_000;
         assert!(due(None, false, now));
@@ -93,7 +93,7 @@ mod tests {
         assert!(!due(None, true, now) && !due(Some(now), true, now + DAY * 9));
     }
 
-    #[test]
+    #[::core::prelude::v1::test]
     fn remembers_the_answer() {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("follow.json");
