@@ -9,7 +9,7 @@ use nekodrop_core::{l10n::L, persistence::AppPaths};
 use serde_json::json;
 use std::{cell::Cell, path::{Path, PathBuf}, rc::Rc, time::{Duration, SystemTime, UNIX_EPOCH}};
 
-const LINK: &str = "https://www.instagram.com/shameerverse.ai/";
+const LINK: &str = "https://www.instagram.com/zclouddigitech/";
 const DAY: u64 = 24 * 60 * 60;
 /// How long the home window must be in front and idle before the question.
 const SETTLE: Duration = Duration::from_secs(3);
