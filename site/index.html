@@ -75,7 +75,7 @@ footer p+p{margin-top:8px}
     <div>
       <h1>Drop files between your phone and your PC</h1>
       <p>Z Drop puts AirDrop on Windows, next to the sharing built into Android phones. No cable, and nothing to install on an iPhone.</p>
-      <a class="btn" href="https://github.com/ZCloud-Digitech/zdrop/releases">Download for Windows</a>
+      <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases">Download for Windows</a>
       <span class="fine">Free and open source. Windows 10 (2004 or later) and Windows 11, 64-bit.</span>
     </div>
     <svg class="route" viewBox="350 345 308 332" role="img" aria-label="Files moving both ways around the Zdrop logo">
@@ -108,11 +108,11 @@ footer p+p{margin-top:8px}
   <section id="install">
     <h2>Install Z Drop</h2>
     <ol>
-      <li>Open the <a href="https://github.com/ZCloud-Digitech/zdrop/releases">releases page</a> and download the newest file ending in <strong>-setup.exe</strong>.</li>
+      <li><a data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases">Download the installer</a>. Its name ends in <strong>-setup.exe</strong>.</li>
       <li>Run it and approve the administrator prompt. AirDrop needs a driver, which setup installs for you.</li>
       <li>Open Z Drop, then choose your PC from the share sheet on your phone.</li>
     </ol>
-    <p class="warn">Windows may warn that the publisher is unknown, because the installer isn’t code-signed yet. Only run a copy you downloaded from the releases page above.</p>
+    <p class="warn">Windows may warn that the publisher is unknown, because the installer isn’t code-signed yet. Only run a copy you downloaded from this site or from the <a href="https://github.com/ZCloud-Digitech/zdrop/releases">Z Drop releases page</a>.</p>
   </section>
 
   <section class="source">
@@ -127,5 +127,16 @@ footer p+p{margin-top:8px}
   <p><a href="https://github.com/ZCloud-Digitech/zdrop/issues">Report a problem</a></p>
 </footer>
 </div>
+<script>
+// Point the download links straight at the newest installer. If GitHub does not
+// answer, they keep opening the releases page.
+fetch("https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=5")
+  .then(r => r.ok ? r.json() : [])
+  .then(list => {
+    const setup = list.flatMap(r => r.assets).find(a => a.name.endsWith("-setup.exe"));
+    if (setup) document.querySelectorAll("[data-setup]").forEach(a => { a.href = setup.browser_download_url; });
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
