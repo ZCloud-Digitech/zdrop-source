@@ -45,8 +45,11 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `installer/nekodrop.iss`
 - `installer/report.ps1`
 - `installer/sparse/AppxManifest.xml`
+- `rust/Cargo.lock`
+- `rust/crates/nekodrop-cli/src/lib.rs`
 - `rust/crates/nekodrop-core/src/l10n.rs`
 - `rust/crates/nekodrop-core/src/l10n_strings.rs`
+- `rust/crates/nekodrop-core/src/platform_hooks.rs`
 - `rust/crates/nekodrop-core/src/updater.rs`
 - `rust/crates/nekodrop-desktop/src/desktop/store_shared.rs`
 - `rust/crates/nekodrop-desktop/src/desktop/transfers.rs`
@@ -60,6 +63,7 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `rust/crates/nekodrop-gpui/src/preferences.rs`
 - `rust/crates/nekodrop-gpui/src/shell.rs`
 - `rust/crates/nekodrop-gpui/src/wordmark.rs`
+- `rust/crates/nekodrop-mcp/Cargo.toml`
 - `rust/crates/nekodrop-mcp/src/feedback.rs`
 - `rust/crates/nekodrop-win-shell/src/d2d.rs`
 - `rust/crates/nekodrop-win-shell/src/shell_reg.rs`

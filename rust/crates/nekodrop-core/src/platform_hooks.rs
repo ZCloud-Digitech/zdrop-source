@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Product version constant and platform trait seams for keeping the crate DAG
 //! strictly acyclic (`nekodrop-core` <- `nekodrop-win-platform`).
 
@@ -8,7 +9,7 @@ use std::path::Path;
 
 /// Canonical product version matching `installer/nekodrop.iss` `#define AppVersion`.
 /// Never use crate Cargo `0.1.0` for `minNekodrop` or `Updater` comparisons.
-pub const APP_VERSION: &str = "3.8.8";
+pub const APP_VERSION: &str = "3.8.9";
 
 /// Windows DPAPI encryption seam for `ModuleSettings` (`secret` fields).
 pub trait DpapiCipher: Send + Sync {

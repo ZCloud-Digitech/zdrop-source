@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Headless Rust CLI runner for NekoDrop backend diagnostics, manifest validation,
 //! on-demand Wi-Fi firmware fetching, and live service queries.
 
@@ -582,7 +583,7 @@ fn cmd_export_locale_source(path: &Path) -> std::process::ExitCode {
 
 fn cmd_selftest() -> std::process::ExitCode {
     nekodrop_transfer::time::register_exif_time_reader(nekodrop_media::exif::read_shooting_time);
-    if nekodrop_core::APP_VERSION != "3.8.8" {
+    if nekodrop_core::APP_VERSION != "3.8.9" {
         eprintln!("nekodrop-cli selftest failed: APP_VERSION");
         return std::process::ExitCode::FAILURE;
     }

@@ -444,51 +444,48 @@ pub fn draw_airdrop_mark(
     }
 }
 
-/// Draws the Z mark matching `app/assets/cat-mark.svg` (32x32 viewBox).
+/// Centre lines of the Z mark in `app/assets/cat-mark.svg` (32x32 viewBox).
+#[rustfmt::skip]
+const Z_MARK: [&[(f32, f32)]; 4] = [
+    &[(24.45, 6.33), (8.30, 6.33), (7.38, 6.45), (6.51, 6.81), (5.77, 7.38), (5.20, 8.12), (4.84, 8.99), (4.72, 9.91), (4.84, 10.84), (5.20, 11.70), (5.77, 12.45), (6.51, 13.02), (7.38, 13.37), (8.30, 13.50), (13.31, 13.50), (6.30, 19.23), (5.70, 19.85), (5.26, 20.60), (5.02, 21.43), (4.97, 22.30), (5.14, 23.15), (5.50, 23.94), (6.04, 24.62), (6.72, 25.15), (7.52, 25.51)],
+    &[(7.55, 25.67), (23.70, 25.67), (24.62, 25.55), (25.49, 25.19), (26.23, 24.62), (26.80, 23.88), (27.16, 23.01), (27.28, 22.09), (27.16, 21.16), (26.80, 20.30), (26.23, 19.55), (25.49, 18.98), (24.62, 18.63), (23.70, 18.50), (18.69, 18.50), (25.70, 12.77), (26.30, 12.15), (26.74, 11.40), (26.98, 10.57), (27.03, 9.70), (26.86, 8.85), (26.50, 8.06), (25.96, 7.38), (25.28, 6.85), (24.48, 6.49)],
+    &[(21.56, 3.58), (24.45, 6.33), (21.56, 9.13)],
+    &[(10.44, 28.42), (7.55, 25.67), (10.44, 22.87)],
+];
+
+/// Draws the Z mark matching `app/assets/cat-mark.svg`.
 pub fn draw_cat_mark(
-    env: &D2dEnv,
+    _env: &D2dEnv,
     rt: &ID2D1RenderTarget,
     x: f32,
     y: f32,
     size: f32,
     fur: RgbaColor,
-    eye: RgbaColor,
+    _eye: RgbaColor,
 ) {
     let s = size / 32.0;
-    let p = |px: f32, py: f32| D2D_POINT_2F {
+    let width = 2.4 * s;
+    let p = |(px, py): (f32, f32)| D2D_POINT_2F {
         x: x + px * s,
         y: y + py * s,
     };
-    unsafe {
-        if let Ok(path) = env.d2d.CreatePathGeometry() {
-            if let Ok(sink) = path.Open() {
-                sink.BeginFigure(p(5.2, 5.2), D2D1_FIGURE_BEGIN_FILLED);
-                sink.AddLine(p(26.8, 5.2));
-                sink.AddLine(p(26.8, 11.8));
-                sink.AddLine(p(17.2, 20.0));
-                sink.AddLine(p(26.8, 20.0));
-                sink.AddLine(p(26.8, 26.8));
-                sink.AddLine(p(5.2, 26.8));
-                sink.AddLine(p(5.2, 20.2));
-                sink.AddLine(p(14.8, 12.0));
-                sink.AddLine(p(5.2, 12.0));
-                sink.EndFigure(D2D1_FIGURE_END_CLOSED);
-                if sink.Close().is_ok() {
-                    if let Ok(b) = brush(rt, fur) {
-                        rt.FillGeometry(&path, &b, None);
-                    }
-                }
-            }
+    let Ok(b) = brush(rt, fur) else {
+        return;
+    };
+    for line in Z_MARK {
+        for pair in line.windows(2) {
+            unsafe { rt.DrawLine(p(pair[0]), p(pair[1]), &b, width, None) };
         }
-        if let Ok(eb) = brush(rt, eye) {
-            for (ex, ey) in [(16.0f32, 16.0f32)] {
+        // Round joins and ends.
+        for &at in line {
+            unsafe {
                 rt.FillEllipse(
                     &windows::Win32::Graphics::Direct2D::D2D1_ELLIPSE {
-                        point: p(ex, ey),
-                        radiusX: 1.75 * s,
-                        radiusY: 1.75 * s,
+                        point: p(at),
+                        radiusX: width / 2.0,
+                        radiusY: width / 2.0,
                     },
-                    &eb,
+                    &b,
                 );
             }
         }

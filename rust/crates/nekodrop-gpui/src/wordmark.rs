@@ -334,7 +334,6 @@ struct Cut {
     stroke: f32,
     /// Radius of an open eye, a little over the letters so that it looks as tall.
     eye: f32,
-    ring: f32,
     /// Width of the whole word in pixels.
     width: f32,
     /// How far the letters fade from the text colour to the secondary one.
@@ -346,7 +345,6 @@ impl Cut {
         Self {
             stroke: mix(17., 24.),
             eye: mix(51., 54.),
-            ring: mix(8.5, 10.),
             width: mix(52., 62.).round(),
             fade: mix(0.5, 0.),
         }
@@ -363,10 +361,10 @@ enum Pen {
 use Pen::{Arc, Line, To};
 #[rustfmt::skip]
 const LETTERS: [&[Pen]; 6] = [
-    // z
-    &[To(4., 102.), Line(72., 102.)],
-    &[To(72., 102.), Line(4., 180.)],
-    &[To(4., 180.), Line(72., 180.)],
+    // Z
+    &[To(2., 52.), Line(84., 52.)],
+    &[To(84., 52.), Line(2., 180.)],
+    &[To(2., 180.), Line(84., 180.)],
     // d. Every bowl runs into its stem without a spur.
     &[To(200., 46.), Line(200., 140.), Arc(40., 120., 140., false, true), Arc(40., 200., 140., false, true)],
     // r
@@ -462,34 +460,36 @@ impl Board {
             self.dot(win, x, y, c)
         }
     }
-    fn eye(self, win: &mut Window, i: usize, p: &Pose, ink: Rgba, iris: Rgba, pupil: Rgba) {
+    fn eye(self, win: &mut Window, i: usize, p: &Pose, ink: Rgba) {
         // Below this the eye is a line, and the line bends.
         const LINE: f32 = 0.15;
-        let Cut { stroke, eye, ring, .. } = self.cut;
+        let Cut { stroke, eye, .. } = self.cut;
         let (x, open) = (EYES[i], p[i]);
         if open < LINE {
             let shut = 1. - open / LINE;
             return self.lid(win, x, 44. * shut * p[5], shut * p[6], i == 0, ink);
         }
         let ry = stroke / 2. + (eye - stroke / 2.) * ((open - LINE) / (1. - LINE)).min(1.);
-        let inner = ry - ring;
-        self.ellipse(win, x, LEVEL, eye, ry, ink);
-        self.ellipse(win, x, LEVEL, eye - ring, inner, iris);
-        // The pupil never leaves the iris, however far the eye looks.
-        let tall = (35. - p[4].abs() * 0.6).min(inner - 5.);
-        let dy = p[4].clamp(-(inner - tall).max(0.), (inner - tall).max(0.));
-        self.ellipse(win, x + p[3], LEVEL + dy, p[2], tall, pupil);
+        // An open eye is the plain ring of the logo's o.
+        let (rx, ry) = (eye - stroke / 2., (ry - stroke / 2.).max(0.5));
+        let radii = point(px(rx * self.k), px(ry * self.k));
+        let mut path = PathBuilder::stroke(px(stroke * self.k));
+        path.move_to(self.at(x - rx, LEVEL));
+        path.arc_to(radii, px(0.), false, true, self.at(x + rx, LEVEL));
+        path.arc_to(radii, px(0.), false, true, self.at(x - rx, LEVEL));
+        path.close();
+        if let Ok(shape) = path.build() {
+            win.paint_path(shape, ink)
+        }
     }
 }
 
 /// The word itself, centred on `y`.
-fn word(x: f32, y: f32, cut: Cut, pose: Pose, iris: u32, pupil: u32) -> Div {
+fn word(x: f32, y: f32, cut: Cut, pose: Pose) -> Div {
     let width = cut.width;
     let k = width / WIDE;
     let height = TALL * k;
-    let (ink, iris, pupil) = (
-        gpui::rgb(skin::mix(skin::raw(INK), skin::raw(SUB), cut.fade)), gpui::rgb(iris), gpui::rgb(pupil),
-    );
+    let ink = gpui::rgb(skin::mix(skin::raw(INK), skin::raw(SUB), cut.fade));
     at(x, y - height / 2., width, height).child(
         canvas(|_, _, _| (), move |b, _, win, _| {
             let board = Board { origin: b.origin, k, cut };
@@ -497,7 +497,7 @@ fn word(x: f32, y: f32, cut: Cut, pose: Pose, iris: u32, pupil: u32) -> Div {
                 board.stroke(win, pens, ink)
             }
             for i in 0..EYES.len() {
-                board.eye(win, i, &pose, ink, iris, pupil)
+                board.eye(win, i, &pose, ink)
             }
         })
         .size_full(),
@@ -552,7 +552,7 @@ impl Ui {
         let flash = self.gaze.flash;
         let mood = flash.map(|f| f.0).or_else(|| active(&self.state.devices)).unwrap_or(calm);
         let mood = self.gaze.forced.unwrap_or(mood);
-        let (iris, pupil, slit) = skin::eyes(mood == Mood::Trouble);
+        let (_, _, slit) = skin::eyes(mood == Mood::Trouble);
         let animate = win.is_window_active();
         let (pose, moving, pause) = self.gaze.frame(mood, slit, animate, self.still, now);
         if moving {
@@ -591,7 +591,7 @@ impl Ui {
             .when(opened, |d| d.bg(rgb(TINT)))
             .hover(|s| s.bg(rgb(TINT)))
             .children(art)
-            .child(word(start, 14., cut, pose, iris, pupil))
+            .child(word(start, 14., cut, pose))
             .when(text_w > 0., |d| {
                 let color = if calm == Mood::Trouble { RED } else { SUB };
                 d.child(txt(start + cut.width + 8., 14., text_w - 6., text, 12., color))

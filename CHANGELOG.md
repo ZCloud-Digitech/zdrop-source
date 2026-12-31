@@ -6,6 +6,18 @@
 
 ---
 
+## v3.8.9 (Preview / 预览版)
+
+### 中文
+
+- **Z Drop**：应用、托盘、安装程序和网站启用新标志。
+
+### English
+
+- **Z Drop**: new logo in the app, tray, installer and website.
+
+---
+
 ## v3.8.8 (Preview / 预览版)
 
 ### 中文

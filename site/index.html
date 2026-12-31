@@ -8,40 +8,40 @@
 <meta property="og:title" content="Z Drop: AirDrop and Android sharing for Windows">
 <meta property="og:description" content="Send files between Windows, iPhone, Mac and Android. Free and open source.">
 <meta property="og:image" content="https://zdrop.zclouddigitech.in/icon.png">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e1b2c;--soft:#46586b;--sky:#dfe9f0;--panel:#eef4f8;--line:#b9cad7;--hot:#ff5a36;--hot-ink:#b5300f}
+:root{color-scheme:dark;--ink:#fff;--soft:#acacb3;--sky:#000;--panel:#141416;--line:#2b2b30;--hot:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--sky);color:var(--ink);font:400 1.0625rem/1.6 "Familjen Grotesk",system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.1rem,5vw,3.7rem);font-weight:700}
+h1,h2{font-family:Outfit,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.6vw,4.2rem);font-weight:600}
 h2{font-size:clamp(1.45rem,2.8vw,2.1rem);font-weight:500}
 h3{margin:0;font-size:1.15rem}
 p{margin:0;max-width:62ch}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
-header img{height:34px;display:block}
-header .icon{height:40px}
+header img{height:46px;display:block}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--soft);font-weight:500}
 nav{display:flex;gap:24px}
 nav a{text-decoration:none;font-weight:500}
 nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:44px 0 88px}
 .hero p{margin:22px 0 30px;font-size:1.2rem;color:var(--soft);max-width:44ch}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;transition:background .15s}
-.btn:hover{background:var(--hot-ink)}
+.btn{display:inline-block;background:#fff;color:#000;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;transition:background .15s}
+.btn:hover{background:#cfcfd4}
 .fine{display:block;margin-top:14px;font-size:.95rem;color:var(--soft)}
-.route{width:100%;height:auto;display:block}
+.route{width:100%;max-width:430px;justify-self:center;height:auto;display:block}
 .route text{font:500 15px "Familjen Grotesk",system-ui,sans-serif;fill:var(--ink)}
-.chip{offset-path:path("M96 96H424L96 384H424");offset-rotate:0deg;animation:go 6s cubic-bezier(.6,0,.4,1) infinite}
-.chip.b{animation-delay:-2s}.chip.c{animation-delay:-4s}
-@keyframes go{0%{offset-distance:0%;opacity:0}8%,92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.chip{offset-path:path("M596.0 412.0L426.0 412.0A36.5 36.5 0 0 0 426.0 485.0L477.0 485.0L405.6 543.3A37 37 0 0 0 418.0 607.3");offset-rotate:0deg;animation:go 5s cubic-bezier(.5,0,.5,1) infinite}
+.chip.b{offset-path:path("M412.8 609.0L582.8 609.0A36.5 36.5 0 0 0 582.8 536.0L531.8 536.0L603.2 477.7A37 37 0 0 0 590.8 413.7")}
+@keyframes go{0%{offset-distance:96%;opacity:0}12%,86%{opacity:1}100%{offset-distance:4%;opacity:0}}
 section{padding:76px 0;border-top:1px solid var(--line)}
 .list{margin:36px 0 0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:220px 1fr auto;gap:8px 28px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -53,21 +53,21 @@ section{padding:76px 0;border-top:1px solid var(--line)}
 .need p{margin-top:8px;color:var(--soft)}
 ol{margin:32px 0 0;padding-left:1.3em;max-width:64ch}
 ol li{padding:7px 0 7px 6px}
-ol li::marker{font-weight:700;color:var(--hot-ink)}
+ol li::marker{font-weight:700;color:var(--hot)}
 .warn{margin-top:26px;padding:18px 22px;border-left:4px solid var(--hot);background:var(--panel);border-radius:0 12px 12px 0}
 .source p+p{margin-top:14px}
 .source h2{margin-bottom:22px}
 footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--soft);font-size:.95rem}
 footer p{max-width:90ch}
 footer p+p{margin-top:8px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding:24px 0 60px}.route{max-width:440px}.list li{grid-template-columns:1fr}.need{grid-template-columns:1fr}section{padding:56px 0}nav{gap:16px}nav a:first-child{display:none}.brand{display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:.85rem}.brand .icon{grid-row:span 2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip{animation:none}.chip.a{offset-distance:18%}.chip.b{offset-distance:50%}.chip.c{offset-distance:82%}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:24px 0 60px}.route{max-width:320px}.list li{grid-template-columns:1fr}.need{grid-template-columns:1fr}section{padding:56px 0}nav{gap:16px}nav a:first-child{display:none}.brand{flex-direction:column;align-items:flex-start;gap:4px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip{animation:none;offset-distance:52%}.chip.b{offset-distance:50%}.chip.c{offset-distance:82%}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="#top"><img class="icon" src="icon.png" alt=""><img src="wordmark.svg" alt="Z Drop"><span>Built by Z Cloud Digitech</span></a>
+  <a class="brand" href="#top"><img src="wordmark.svg" alt="Z Drop"><span>Built by Z Cloud Digitech</span></a>
   <nav aria-label="Main"><a href="#works">What it works with</a><a href="#install">Install</a><a href="https://github.com/ZCloud-Digitech/zdrop">GitHub</a></nav>
 </header>
 <main id="top">
@@ -78,15 +78,10 @@ footer p+p{margin-top:8px}
       <a class="btn" href="https://github.com/ZCloud-Digitech/zdrop/releases">Download for Windows</a>
       <span class="fine">Free and open source. Windows 10 (2004 or later) and Windows 11, 64-bit.</span>
     </div>
-    <svg class="route" viewBox="0 0 520 480" role="img" aria-label="Files travelling along a Z-shaped path from a phone to a PC">
-      <path d="M96 96H424L96 384H424" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M96 96H424L96 384H424" fill="none" stroke="#b9cad7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
-      <g class="chip a"><rect x="-23" y="-23" width="46" height="46" rx="12" fill="#ff5a36"/><path d="M-12 10l8-10 6 7 4-5 7 8z" fill="#fff"/><circle cx="6" cy="-8" r="3.5" fill="#fff"/></g>
-      <g class="chip b"><rect x="-23" y="-23" width="46" height="46" rx="12" fill="#0e1b2c"/><path d="M-6-10L11 0-6 10z" fill="#fff"/></g>
-      <g class="chip c"><rect x="-23" y="-23" width="46" height="46" rx="12" fill="#ff5a36"/><path d="M-10-7H10M-10 0H10M-10 7H3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
-      <g fill="#0e1b2c"><rect x="34" y="52" width="50" height="88" rx="11"/><rect x="39" y="60" width="40" height="72" rx="5" fill="#eef4f8"/></g>
-      <g fill="#0e1b2c"><rect x="410" y="342" width="100" height="66" rx="8"/><rect x="417" y="349" width="86" height="52" rx="3" fill="#eef4f8"/><rect x="396" y="412" width="124" height="10" rx="5"/></g>
-      <text x="59" y="168" text-anchor="middle">Phone</text><text x="458" y="448" text-anchor="middle">Your PC</text>
+    <svg class="route" viewBox="350 345 308 332" role="img" aria-label="Files moving both ways around the Zdrop logo">
+      <g fill="none" stroke="#fff" stroke-width="20.5"><path stroke-miterlimit="6" d="M596.0 412.0L426.0 412.0A36.5 36.5 0 0 0 426.0 485.0L477.0 485.0L405.6 543.3A37 37 0 0 0 418.0 607.3M412.8 609.0L582.8 609.0A36.5 36.5 0 0 0 582.8 536.0L531.8 536.0L603.2 477.7A37 37 0 0 0 590.8 413.7"/><path stroke-linecap="round" stroke-linejoin="round" d="M561.0 384.0L590.5 412.0L561.0 440.5M447.8 637.0L418.3 609.0L447.8 580.5"/></g>
+      <g class="chip a"><rect x="-17" y="-17" width="34" height="34" rx="9" fill="#000" stroke="#fff" stroke-width="3"/><path d="M-9 7l6-8 4 5 3-3 5 6z" fill="#fff"/><circle cx="5" cy="-6" r="2.6" fill="#fff"/></g>
+      <g class="chip b"><rect x="-17" y="-17" width="34" height="34" rx="9" fill="#000" stroke="#fff" stroke-width="3"/><path d="M-4-7L8 0-4 7z" fill="#fff"/></g>
     </svg>
   </div>
 
