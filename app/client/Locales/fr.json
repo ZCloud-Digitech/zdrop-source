@@ -434,7 +434,7 @@
   "mode.concurrent": "Wi-Fi et AirDrop ensemble",
   "mode.ondemand": "AirDrop pendant le partage",
   "mode.off": "AirDrop désactivé",
-  "mode.wifiAsk": "Activer AirDrop ? Il utilise la carte Wi-Fi de ce PC : le Wi-Fi peut se couper pendant qu’AirDrop fonctionne, puis il revient. Désactivez AirDrop à tout moment pour ne plus toucher au Wi-Fi.",
+  "mode.wifiAsk": "Activer AirDrop ? Il utilise la carte Wi-Fi de ce PC : le Wi-Fi peut se couper pendant qu’AirDrop fonctionne, même à la simple ouverture de Z Drop, puis il revient. Désactivez AirDrop à tout moment pour ne plus toucher au Wi-Fi.",
   "mode.turnOn": "Activer",
   "mode.off.hint": "Wi-Fi habituel. Les appareils Apple ne voient pas ce PC",
   "mode.switching": "Changement en cours…",

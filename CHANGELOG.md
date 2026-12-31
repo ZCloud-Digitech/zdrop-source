@@ -6,6 +6,18 @@
 
 ---
 
+## v3.8.12 (Preview / 预览版)
+
+### 中文
+
+- **Wi-Fi**：从旧版本升级后 AirDrop 也会关闭一次，直到你确认开启。AirDrop 关闭时，打开 Z Drop 不会占用 Wi-Fi 网卡。
+
+### English
+
+- **Wi-Fi**: AirDrop is also switched off once when you upgrade from an older version, until you turn it on yourself. While it is off, opening Z Drop never takes the Wi-Fi card.
+
+---
+
 ## v3.8.11 (Preview / 预览版)
 
 ### 中文

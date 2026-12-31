@@ -134,6 +134,8 @@ pub struct ServiceConfig {
     /// In on-demand mode, give the card back shortly after a transfer completes.
     #[serde(alias = "quickReleaseOnDemand")]
     pub quick_release_ondemand: bool,
+    /// The user turned AirDrop on (or chose a mode) knowing that it uses the Wi-Fi card.
+    pub wifi_consent: bool,
     /// Seconds without AirDrop use before on-demand mode gives the card back.
     pub idle_seconds: i32,
     /// The card was offline or its register I/O / cleanup could not be verified.
@@ -180,6 +182,7 @@ impl Default for ServiceConfig {
             manual_card: String::new(),
             manual_model: String::new(),
             quick_release_ondemand: false,
+            wifi_consent: false,
             idle_seconds: 90,
             card_off_bus: false,
             power_cycle_required: BTreeMap::new(),
@@ -210,18 +213,13 @@ impl ServiceConfig {
         else { self.concurrent_opt_in_cards.remove(key) }
     }
 
-    /// Loads settings for the running service. Until the user has chosen a mode,
-    /// AirDrop stays off, so that a new installation (or a damaged settings file)
-    /// never takes the Wi-Fi card away from Windows by itself.
+    /// Loads settings for the running service. AirDrop stays off until the user has
+    /// turned it on in a version that says what it does to Wi-Fi. A new installation,
+    /// an upgrade from an older version or a damaged settings file therefore never
+    /// takes the Wi-Fi card away from Windows by itself.
     pub fn load_for_service(path: &Path) -> Self {
         let mut cfg = Self::load(path);
-        let chosen = fs::read_to_string(path)
-            .ok()
-            .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
-            .is_some_and(|v| {
-                ["mode", "Mode"].iter().any(|k| v[*k].as_str().and_then(NetMode::parse_wire).is_some())
-            });
-        if !chosen {
+        if !cfg.wifi_consent {
             cfg.mode = NetMode::Off;
         }
         cfg
@@ -365,24 +363,19 @@ mod tests {
     }
 
     #[test]
-    fn the_service_leaves_wifi_alone_until_a_mode_is_chosen() {
-        let dir = test_dir("first-run-mode");
+    fn the_service_leaves_wifi_alone_until_airdrop_is_turned_on() {
+        let dir = test_dir("wifi-consent");
         let path = dir.path().join("service.json");
         assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off);
-        for text in ["broken", "{}", r#"{"idleSeconds":47}"#] {
+        // A damaged file, and the modes older versions chose without asking.
+        for text in ["broken", "{}", r#"{"mode":"concurrent"}"#, r#"{"Mode":"OnDemand"}"#] {
             fs::write(&path, text).unwrap();
             assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off, "{text}");
         }
-        for (text, mode) in [
-            (r#"{"mode":"concurrent"}"#, NetMode::Concurrent),
-            (r#"{"Mode":"OnDemand"}"#, NetMode::OnDemand),
-        ] {
-            fs::write(&path, text).unwrap();
+        for mode in [NetMode::Concurrent, NetMode::OnDemand, NetMode::Dedicated, NetMode::Off] {
+            ServiceConfig { mode, wifi_consent: true, ..ServiceConfig::default() }.save(&path).unwrap();
             assert_eq!(ServiceConfig::load_for_service(&path).mode, mode);
         }
-        let first = ServiceConfig { mode: NetMode::Off, ..ServiceConfig::default() };
-        first.save(&path).unwrap();
-        assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off);
     }
 
     #[test]

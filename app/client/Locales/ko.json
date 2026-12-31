@@ -434,7 +434,7 @@
   "mode.concurrent": "Wi-Fi와 AirDrop 함께 사용",
   "mode.ondemand": "공유할 때만 AirDrop 켜기",
   "mode.off": "AirDrop 끄기",
-  "mode.wifiAsk": "AirDrop을 켤까요? 이 PC의 Wi-Fi 카드를 사용하므로 AirDrop이 작동하는 동안 Wi-Fi가 끊길 수 있으며, 끝나면 다시 연결됩니다. AirDrop을 끄면 Wi-Fi에 영향을 주지 않습니다.",
+  "mode.wifiAsk": "AirDrop을 켤까요? 이 PC의 Wi-Fi 카드를 사용하므로 AirDrop이 작동하는 동안(Z Drop을 열기만 해도) Wi-Fi가 끊길 수 있으며, 끝나면 다시 연결됩니다. AirDrop을 끄면 Wi-Fi에 영향을 주지 않습니다.",
   "mode.turnOn": "켜기",
   "mode.off.hint": "인터넷은 그대로, Apple 기기에는 이 PC가 보이지 않음",
   "mode.switching": "전환 중…",

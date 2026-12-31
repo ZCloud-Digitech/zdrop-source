@@ -500,7 +500,7 @@
   "mode.dedicated": "ใช้ AirDrop อย่างเดียว",
   "mode.ondemand": "เปิด AirDrop เฉพาะตอนแชร์",
   "mode.off": "ปิด AirDrop",
-  "mode.wifiAsk": "เปิด AirDrop ไหม AirDrop ใช้การ์ด Wi-Fi ของพีซีนี้ Wi-Fi จึงอาจหลุดระหว่างที่ AirDrop ทำงาน และจะกลับมาเองหลังจากนั้น ปิด AirDrop ได้ทุกเมื่อเพื่อไม่ให้กระทบ Wi-Fi",
+  "mode.wifiAsk": "เปิด AirDrop ไหม AirDrop ใช้การ์ด Wi-Fi ของพีซีนี้ Wi-Fi จึงอาจหลุดระหว่างที่ AirDrop ทำงาน แม้เพียงเปิด Z Drop และจะกลับมาเองหลังจากนั้น ปิด AirDrop ได้ทุกเมื่อเพื่อไม่ให้กระทบ Wi-Fi",
   "mode.turnOn": "เปิด",
   "mode.off.hint": "ใช้เน็ตตามปกติ อุปกรณ์ Apple มองไม่เห็นพีซีนี้",
   "mode.switching": "กำลังสลับ…",

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Core `Supervisor` state machine for `nekodrop-service`.
 //!
 //! Manages operating mode (`concurrent` / `ondemand` / `off`), effective mode downgrade
@@ -1385,6 +1386,7 @@ impl Supervisor {
             "mode" => {
                 if let Some(m) = cmd["mode"].as_str().and_then(NetMode::parse_wire) {
                     if !s.mode(m) { return replies; }
+                    s.config.wifi_consent = true;
                     s.allow_native_retry_once();
                     save = true;
                 }

@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: Z Drop version
-      placeholder: "3.8.11"
+      placeholder: "3.8.12"
     validations:
       required: true
   - type: input
