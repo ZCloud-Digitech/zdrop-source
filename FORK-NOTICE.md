@@ -91,4 +91,6 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `CONTRIBUTING.md`
 - `SECURITY.md`
 - `docs/banner.png`
+- `docs/video/`
+- `VIDEO-SCRIPT.md`
 - `.github/ISSUE_TEMPLATE/feature_request.yml`
