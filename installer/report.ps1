@@ -1,4 +1,5 @@
 ﻿# nekodrop diagnostic report: everything a bug report needs, in one file.
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 # Start menu -> "nekodrop - diagnostic report", the tray menu, or run this.
 # Needs administrator rights (the service's logs and the driver state are
 # readable by administrators only); it asks for them itself.
@@ -1261,7 +1262,7 @@ if ($card) {
   }
   if ($otherWireless.Count) {
     W ''
-    W 'Which cards nekodrop can support, and why: https://github.com/zheznanohana/nekodrop/blob/main/docs/HARDWARE.md'
+    W 'Which cards nekodrop can support, and why: https://github.com/Shameer28tm/zdrop/blob/main/docs/HARDWARE.md'
   }
 }
 if ($config) {

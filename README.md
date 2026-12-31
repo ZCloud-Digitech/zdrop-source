@@ -1,213 +1,33 @@
-<p align="center">
-  <img src="app/assets/nekodrop.png" width="128" alt="nekodrop">
-</p>
+<p align="center"><img src="app/assets/nekodrop.png" width="112" alt=""></p>
+<h1 align="center">Z Drop</h1>
+<p align="center"><b>AirDrop and Android sharing for Windows, from Z Cloud Digitech.</b></p>
+<p align="center"><a href="https://zdrop.zclouddigitech.in/">Website</a> · <a href="../../releases">Download</a> · <a href="docs/COMPATIBILITY.md">Wi-Fi card list</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="app/assets/wordmark-dark.svg">
-    <img src="app/assets/wordmark.svg" width="320" alt="nekodrop">
-  </picture>
-</h1>
+> **Z Drop is a modified version of [nekodrop](https://github.com/zheznanohana/nekodrop)** by [@zheznanohana](https://github.com/zheznanohana) and its [contributors](docs/CREDITS.md), who built the sharing engine and the Wi-Fi drivers. What Z Drop changes is listed in [FORK-NOTICE.md](FORK-NOTICE.md).
 
-<p align="center">
-  <b>Native AirDrop on Windows using your built-in Wi-Fi card while staying online —<br>plus OPPO Share, Xiaomi Share, Google Quick Share, Huawei Share, LocalSend, and rule-based cross-ecosystem relay.</b><br>
-  No USB dongle, no disabling Secure Boot, no Linux VM, and no Mac required.
-</p>
+Send files between a Windows PC and iPhone, iPad, Mac or Android phones. It is free and open source.
 
-<p align="center">
-  <b>English</b> · <a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.zh-Hant.md">繁體中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.uk.md">Українська</a>
-</p>
-
-<p align="center">
-  <a href="https://nekodrop.studiozhe.com/en/">Website</a> · <a href="../../releases/latest">Download</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="https://console.ironbee.ai/share/code-wiki/e2061877-794c-4ab0-85ae-35f0ce38e36e">Code Wiki</a> · <a href="docs/COMPATIBILITY.md">Card compatibility</a> · <a href="#adapt-your-wi-fi-card">Adapt your Wi-Fi card</a> · <a href="docs/SPONSOR.md">Hardware Subsidy</a> · <a href="docs/wiki/MCP-en.md">AI Assistant · MCP</a> · <a href="CHANGELOG.md">Changelog</a>
-</p>
-
-<p align="center">
-  <img alt="platform" src="docs/badges/platform.svg">
-  <img alt="speed" src="docs/badges/speed.svg">
-  <img alt="card" src="docs/badges/card.svg">
-  <br>
-  <img alt="protocols" src="docs/badges/protocols.svg">
-  <img alt="license" src="https://img.shields.io/badge/license-GPL--2.0-0d9488?style=flat&labelColor=18181b&logo=gnu&logoColor=white">
-  <br>
-  <a href="#community"><img alt="QQ Group 1137780084" src="https://img.shields.io/badge/QQ%20Group-1137780084-6366f1?style=flat&labelColor=18181b&logo=qq&logoColor=white"></a>
-  <a href="https://olud.ai/project/zheznanohana-nekodrop.html" target="_blank" rel="noopener noreferrer"><img alt="olud.ai" src="https://olud.ai/badge.php?tool=zheznanohana-nekodrop" height="20"></a>
-  <a href="#sponsor"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee%20%7C%20Afdian-6366f1?style=flat&labelColor=18181b&logo=githubsponsors&logoColor=white"></a>
-  <a href="https://ironbee.ai/?utm_source=github&amp;utm_medium=badge&amp;utm_campaign=opensource&amp;utm_content=zheznanohana/nekodrop" target="_blank" rel="noopener noreferrer"><img alt="Sponsored by IronBee" src="https://console.ironbee.ai/badges/sponsored-by-ironbee.svg" height="20"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/374013?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-374013" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/374013/weekly?language=C%23&amp;theme=dark"/>
-      <img src="https://trendshift.io/api/badge/trendshift/repositories/374013/weekly?language=C%23" alt="zheznanohana%2Fnekodrop | Trendshift Weekly" width="250" height="55"/>
-    </picture>
-  </a>
-  <a href="https://trendshift.io/repositories/374013?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-374013" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/374013/daily?language=C%23&amp;theme=dark"/>
-      <img src="https://trendshift.io/api/badge/trendshift/repositories/374013/daily?language=C%23" alt="zheznanohana%2Fnekodrop | Trendshift" width="250" height="55"/>
-    </picture>
-  </a>
-  <a href="https://upstar.dev/r/zheznanohana/nekodrop" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/zheznanohana/nekodrop/day/windows-dark.svg"/>
-      <img alt="Upstar: #1 Riser Of The Day in Windows, November 30, 2026" src="https://upstar.dev/badge/zheznanohana/nekodrop/day/windows.svg" width="250" height="55"/>
-    </picture>
-  </a>
-</p>
-
-> [!CAUTION]
-> **Malware / Trojan Warning**: The **ONLY** official download sources for NekoDrop are this repository's [GitHub Releases](https://github.com/zheznanohana/nekodrop/releases) and the official website **[nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/en/)** — there are **NO other official websites or third-party mirrors**. **`neko-drop.com` is a malicious fake site distributing malware/trojans** (its 67 MB `NekoDrop.v0.1.1.zip` is a tampered payload that tricks users into bypassing SmartScreen and granting Administrator privileges) — **DO NOT download or run anything from it!**
->
-> **Beware of Malicious Commands in Issues**: Attackers have been repeatedly posting poisoned commands/scripts in the Issues section disguised as troubleshooting fixes. Although we run an automated GitHub Action to delete them, please stay alert — **never copy or run untrusted commands or download links posted by random accounts in Issues**!
-
-<p align="center">
-  <img src="docs/demo.gif" width="760" alt="Real hardware demo: iPhone and Windows 11 exchanging native AirDrop over the built-in Intel AX201 while Wi-Fi stays online">
-  <br>
-  <sub>Real hardware: stock iPhone (no app installed) ↔ Windows 11 with a built-in Intel AX201, Wi-Fi online throughout.</sub>
-</p>
-
-## v3.8.6 Stable · What changed since 3.7.4
-
-Fixes a security issue where a device using the same name could pass as one you always accept, so please update. Also new: screen reader and keyboard support, more Wi-Fi security types alongside AirDrop, safer recovery on MT7921 / MT7922, and LAN sharing on ARM64 PCs.
-
-<details>
-<summary><strong>Full upgrade notes</strong> · Security, interface, networking, Wi-Fi cards, setup</summary>
-
-**Upgrading from v3.7.4** brings together the previews v3.8.0 to v3.8.5 and this release.
-
-#### Security fix, please update
-
-- “Always accept” for AirDrop only looked at the name and model a sender gives, so another device using the same name could send files without a prompt. nekodrop now also checks the Apple ID certificate issued by Apple, and accepts automatically only when name, model and Apple ID all match. Devices already on your list need no action: an entry is completed the next time that device sends and passes the check. Devices whose Apple ID can't be verified always ask and no longer show “Always accept”.
-- Automatic acceptance for Contacts Only now requires the same check. Thanks to the user who reported this privately.
-- Update ZIP, zbus and other dependencies, with a weekly check for known vulnerabilities. Extraction stops when an entry is larger than it declares (#865, #866, #867, thanks @tomacco).
-
-#### Interface and accessibility
-
-- Screen readers now work with the sidebar, nearby devices, incoming requests, transfers, history, settings and the Wi-Fi list, and everything there can be used from the keyboard. Incoming requests focus Decline first.
-- Click outside the home panel opened from the tray to dismiss it (#817). Settings → General offers “Quit when closing the Home panel”, off by default (#842, thanks @abdellatifmht).
-- The title bar close button shows a themed background on hover (#870, thanks @abdellatifmht).
-- Stalled transfers no longer show an old speed, and history sizes are more accurate when files and folders are sent together (#848, thanks @charleszhang309).
-
-#### Networking
-
-- Wi-Fi and AirDrop together supports more kinds of security: WPA3-SAE H2E, GCMP and WAPI, plus enterprise, WEP, WPA and TKIP settings taken from Windows. Networks with a web sign-in can be opened from the Wi-Fi view. See [network compatibility](https://github.com/zheznanohana/nekodrop/wiki/Modes-Concurrent-vs-On-Demand-en).
-
-#### Wi-Fi cards
-
-- **Intel AC 9560** (8086:A370) no longer needs a router on channel 6, 44 or 149 to stay online during AirDrop (#815, thanks @LLuptak), and is now rated Platinum (#809, thanks @tfytdyit).
-- **MT7921 / MT7922:** Better initialization, resets during channel changes and handling of out-of-order frames. If nekodrop can't confirm that the card stopped safely, automatic restarts and driver switching pause (#826, #835, #839, thanks @YoungSx).
-- When a card is stuck at Code 10, its recovery state survives service restarts, which avoids repeated attempts. Unpinning a channel restores automatic selection (#803, #829, thanks @YoungSx).
-
-#### Sharing and files
-
-- Change how AirDrop and plugin output is read to address crashes shortly after startup (#822, thanks @nitori258).
-- Huawei Share now honors automatic acceptance for Everyone (#827, thanks @xiaweiii).
-- Fix UTF-16 link shortcuts that were not recognized, long web address shortcuts that lost their extension, and mismatched numbering for Live Photo pairs with dots in the name (#852, #853, #854, thanks @charleszhang309).
-
-#### Setup
-
-- On Windows on ARM64, Setup now installs LAN sharing only instead of stopping at the driver step, and Settings no longer reports that the service is not running (#857, #858, thanks @redreamality).
-- If system components fail to install, Setup reports the error and exits instead of showing a success page (#845, #847).
-
-#### AI assistants and plugins
-
-- AI assistants can work with devices and transfers, the clipboard, history, settings, cards, plugins and updates. While **Allow changes** is active they no longer ask each time; read-only access leaves out device names, clipboard contents and history paths. File selections are checked before sending, with a prompt to archive folders as ZIP files (#830, thanks @YoungSx).
-- Plugin pages can give buttons, switches and inputs spoken names with `ariaLabel`.
-
-[All commits from v3.7.4 to v3.8.6](https://github.com/zheznanohana/nekodrop/compare/v3.7.4...v3.8.6) · [Notes for v3.7.4 and earlier](CHANGELOG.md)
-
-[![如何反馈 Bug · NekoDrop](docs/screenshots/feedback-guide-zh.png)](docs/screenshots/feedback-window-zh.png)
-
-</details>
-
-## Linked devices
-
-Right-click a nearby device and choose **Linked devices** to combine multiple ways of reaching the same device on one card. Each send uses one explicitly selected endpoint per card. See [usage](docs/USAGE.md#linked-devices) · [中文说明](docs/USAGE.zh-CN.md#关联设备) · [manual checks](docs/LINKED-DEVICES.md).
-
-## One App, Six Sharing Protocols
-
-| Ecosystem / Protocol | Peer Devices | Zero-App on Peer? | Notes |
-|---|---|---|---|
-| **Apple AirDrop** (native AWDL) | iPhone · iPad · Mac | ✅ Native | Appears directly in Apple's AirDrop sheet; up to **74.6 MB/s**; supports **Contacts Only** (Apple ID sign-in or Mac cert import) and iOS / iPadOS 26.x |
-| **OPPO Share** (experimental) | OPPO · OnePlus · realme | ✅ Native | BLE radar discovery & fast bidirectional LAN transfers on the same Wi-Fi, plus a privacy-redacted BLE diagnostic scanner (opt-in) |
-| **Xiaomi Share** (HyperOS / MIUI, experimental) | Xiaomi · Redmi (HyperOS / MIUI) | ✅ Built in | Sign in to your Xiaomi account once by QR, or choose **Everyone (no sign-in)** in the Xiaomi Share mode setting; afterwards PC ↔ phone transfers run natively over LAN via Lyra / mDNS with no per-transfer QR, ADB, or Xiaomi PC Manager. Verified both ways on Xiaomi 12S Ultra & 17 Pro Max; QR receive remains as a fallback for older devices |
-| **Google Quick Share** (experimental) | Pixel · Samsung · other Android phones with built-in Quick Share | ✅ Native | Bidirectional on the same LAN; verify the code on both devices before accepting. Set the phone's visibility to Everyone; no Wi-Fi Direct or contacts mode yet (opt-in; report your phone in [#128](../../issues/128)) |
-| **Huawei Share** (experimental) | Huawei · HarmonyOS phones and tablets | ✅ Native | Bidirectional on the same LAN; set the phone to Everyone for the first transfer. Built on [anDrop](https://github.com/TakeruF/androp)'s Huawei Share implementation (GPL-3.0); not yet tested with a Huawei device on Windows (opt-in) |
-| **LocalSend** (v2, experimental) | Android · iOS · macOS · Windows · Linux | LocalSend app on peer | Universal LAN fallback with mutual TLS client certificates, sharing the same radar and send UI as AirDrop (opt-in) |
-| **Rule-Based Cross-Ecosystem Relay** (with flow diagram) | Any pair of AirDrop ⇄ OPPO Share ⇄ LocalSend | — | Turn your Windows PC into a local zero-config bridge: define one-way or two-way per-device rules; only matching sources are auto-accepted and relayed (Quick Share and Huawei Share are not part of relay rules yet) |
-
-> [!WARNING]
-> **Apple C-series modems:** Many users have reported that NekoDrop can be unreliable with some devices equipped with Apple C-series modems. The cause is unknown, and it is unclear whether the modem itself is involved.
-
-## Brand-New Rust + GPUI Native Frontend (v3.4.0 Stable)
-
-Starting with `v3.3.0`, nekodrop **drops the legacy C# WPF client and .NET runtime** in favor of a ground-up desktop frontend written in **Rust + GPUI**:
-
-- **Pure GPU-accelerated native UI — zero .NET, zero WebView2:** No embedded browser shell or .NET runtime overhead. The desktop client, core protocol stack, and Windows system service are now end-to-end Rust, starting faster and staying lightweight in memory.
-- **75% smaller installer (~78 MB → 19 MB):** Core protocol engines and the background service are unified into a single `nekodrop-engine.exe` binary. Wi-Fi firmware is no longer bundled for every vendor — setup fetches only the exact firmware your card needs on first install and verifies its SHA-256.
-- **Native Windows Fluent polish & unified sidebar UX:** First-class **Mica / Mica Alt / Acrylic** backdrops (respecting system transparency and High Contrast), instant System / Dark / Light switching, live card corner-radius adjustment, and custom theme packs. Home and Settings live in one expandable panel that slides cleanly away from the taskbar with non-linear animations, alongside Radar / List / Grid and a "Finder-like" AirDrop view.
-- **Rich Windows notifications:** Incoming photos render inline previews, videos extract thumbnails, and Bilibili (`b23.tv`) / YouTube links fetch titles and cover art — accept, decline, open, or copy straight from the notification.
-
-> **v3.8.6** is the current stable release. Install over your existing version to keep settings, accounts, history and plugins. The previous WPF client is still available at [v3.2.0](https://github.com/zheznanohana/nekodrop/releases/tag/v3.2.0).
-
-## AI assistant · MCP ([v3.5.0 Stable](https://github.com/zheznanohana/nekodrop/releases/tag/v3.5.0))
-
-New installations enable read-only MCP by default. Open the lightning bolt and copy the setup prompt into your client. Ask why a phone cannot see your PC, review the offline Wiki and transfer stages, or compare temporary radio options. Try a two-PC round trip or a phone-assisted test. Connect GitHub tools to prepare an issue or a fix PR.
-
-Tune buffers in KiB, save and restore `.nekotune` profiles, or install [adapter experiments](docs/wiki/Experiments.md) from the store or a local file.
-
-[![nekodrop AI Assistant · MCP Architecture: 22 local atomic tools turning static troubleshooting docs into a closed-loop observe, experiment, and rollback workflow](docs/wiki/mcp-architecture.svg)](docs/wiki/MCP-en.md)
-
-[Client setup, permissions and testing →](docs/wiki/MCP-en.md)
-
-## Highlights
-
-- **Up to 74.6 MB/s direct transfers:** The v3 native Rust AirDrop engine moved an 846 MB file at **74.6 MB/s** (~30% faster than the old engine). Verified community speeds include **53 MB/s** both ways on Intel AX201 (0 drops), **~48 MB/s** on MediaTek MT7922, and **25.8 MB/s** cross-channel Concurrent RX / **~32 MB/s** A-MPDU TX on Intel BE200 Wi-Fi 7 ([benchmarks](#speed)).
-- **Stay online + pure user-mode, zero kernel drivers:** Intel and MediaTek (MT7902 / MT7925 / MT7922 / MT7920) support **Concurrent mode** (Wi-Fi + AirDrop on a single card while keeping your original MAC address for DHCP/MAC filters). Built on a UMDF register proxy and 5 user-mode C/C++ radio backends — **no disabling Secure Boot, no Test Signing mode**, and one-click rollback to stock Windows Wi-Fi.
-- **Feels built into Windows:** Windows 11 first-level Explorer right-click (**Send with nekodrop**), screen-edge drag-and-drop floating window (files, URLs, or browser images to one or multiple devices), `Ctrl+V` clipboard paste for files / screenshots / text, default send devices, Windows Share sheet integration, and optional automatic sorting of received files by type.
-- **Modular plugin store + AppContainer sandbox:** Every protocol beyond AirDrop is an opt-in module. Supports the [official plugin store](https://github.com/zheznanohana/nekodrop-store) (ECDSA P-256 signed index) and `ui-bar` / `ui-menu` frontend extensions; third-party modules run isolated inside a Windows **AppContainer sandbox**. Built-in **10-language UI** with instant switching.
-- **Power features & hands-off maintenance:** Optional Intel **Wi-Fi 6 (HE)** station mode and **Data-plane acceleration** (156–200 Mbps multi-connection Wi-Fi download), dual Stable / Preview auto-updater (with GitHub mirror fallback and SHA-256 checks), automatic service watchdog, and all experimental features strictly opt-in.
-
-## Current architecture
-
-`v3.3+` consolidates the entire stack into **Rust + GPUI client → unified Rust engine & service → C / C++ user-mode radios**:
-
-| Layer | Component | Role |
+| Works with | Devices | Status |
 |---|---|---|
-| **Desktop frontend** | `nekodrop.exe` (Rust + GPUI) | GPU-rendered UI, Fluent materials, Radar / List / Grid / Finder views, tray & rich toasts |
-| **Unified engine & service** | `nekodrop-engine.exe` (Rust) | Single native binary launching AirDrop, OPPO / Xiaomi Share, Quick Share, LocalSend & `NekoDropService` on demand |
-| **Isolated processes** | `nekodrop-huaweishare.exe` · `nekodrop-plugin-host.exe` | Separate Huawei Share binary (GPL-3.0); third-party plugins isolated in a Windows AppContainer sandbox |
-| **User-mode radio layer** | 5 C / C++ backends + UMDF proxy / WinUSB | Intel / MediaTek / Realtek (including Wi-Fi 7 & USB adapters); per-card firmware fetched on first install |
+| AirDrop | iPhone, iPad, Mac | Needs a supported Wi-Fi card |
+| Quick Share | Pixel, Samsung and other Android phones | Experimental |
+| Xiaomi Share | Xiaomi, Redmi | Experimental |
+| OPPO Share | OPPO, OnePlus, realme | Experimental |
+| Huawei Share | Huawei, HarmonyOS | Experimental |
+| LocalSend | Any device running LocalSend | Experimental |
 
-<sub>Note: The legacy C# WPF client in `app/` is kept only for `v3.2.x` and earlier releases and no longer ships in new installers.</sub>
+## Install
 
-[![nekodrop current architecture: a Rust and GPUI client, a unified Rust protocol engine, a Rust system service, and five C / C++ user-mode radio backends](docs/architecture.svg)](docs/ARCHITECTURE.md)
+You need Windows 10 (2004 or later) or Windows 11, 64-bit, and administrator rights.
 
-[Architecture overview](docs/ARCHITECTURE.md) · [How it works](docs/HOW-IT-WORKS.md)
+1. Check your Wi-Fi card in the [compatibility list](docs/COMPATIBILITY.md). Without a supported card, setup installs local network sharing only.
+2. Download `zdrop-<version>-setup.exe` from [Releases](../../releases) and run it.
 
-## Speed
+The installer is not code-signed yet, so Windows may show an unknown publisher warning. Z Drop and nekodrop share the same service and driver, so only one of them can be installed at a time.
 
-**v3 native Rust AirDrop engine** (`v3.0.0+`): the same 846 MB file to the same iPhone went from 57.3 MB/s on the old engine to **74.6 MB/s** (~30% faster; another run: 68.8 MB/s).
+See the [user guide](docs/USAGE.md) and [support](docs/SUPPORT.md). These guides come from nekodrop and still use its name.
 
-| Card / Scenario | Measured Speed | Notes |
-|---|---|---|
-| **Intel AX201** (HE80 + MTU 1500) | TX **53.00 MB/s** · RX **53.28 MB/s** | 846 MB in ~16 s, 99.85% Block Ack, 0 drops |
-| **Intel AX211** (post A-MPDU fix) | TX **20–58 MB/s** | Community tests (up from 0.3–4 MB/s, [#133](../../pull/133)) |
-| **MediaTek MT7922 / RZ616** | **~48 MB/s** | INFRA_AP HE80 + 256-token TX_FREE + A-MSDU ([#387](../../pull/387)) |
-| **Realtek RTL8852BE** (on demand) | **32–40 MB/s** both ways | Single-PC verified ([#350](../../pull/350)) |
-| **Intel BE200** (Wi-Fi 7) | TX **~32 MB/s** · Cross-ch Concurrent RX **25.8 MB/s** | Wi-Fi stays online throughout ([#439](../../pull/439), [#528](../../pull/528)) |
-| **Realtek RTL8922AE** (Wi-Fi 7, on demand) | **22–33 MB/s** | With Block Ack ([#256](../../pull/256)) |
-| **Intel BE211** (Wi-Fi 7, Panther Lake) | TX peak **24.6 MB/s** · RX **23.8 MB/s** | 18+ MB/s sustained TX ([#477](../../pull/477)) |
-| **Realtek RTL8852CE** / **MT7902** | **~24.5 MB/s** / **~15 MB/s** | RTL8852CE on demand; MT7902 bidirectional A-MPDU RX |
-| **Intel Concurrent Wi-Fi download** | **156–200 Mbps** | With Data-plane acceleration (64-slot RX BA + dual async TAP) |
-
-How we measure: [docs/TESTING.md](docs/TESTING.md).
-
-## Supported Wi-Fi Cards
-
-Uses your laptop or desktop's built-in PCIe / CNVi Wi-Fi card — no external USB adapter needed. Cards are ranked into five support tiers based on real-hardware verification and measured throughput:
+## Supported Wi-Fi cards
 
 | Tier | Criteria |
 |---|---|
@@ -267,122 +87,12 @@ Uses your laptop or desktop's built-in PCIe / CNVi Wi-Fi card — no external US
 TX / RX are top per-direction concurrent AirDrop race averages, not peaks. A dash means no result. Grouped models are not split. [Race](https://nekodrop.studiozhe.com/race/) · [Card Lab](docs/CARD-LAB.md)
 <!-- cards:end -->
 
-> **USB adapters (experimental):** the Realtek RTL8832CU (USB, `2357:0150`) is driven by `nekodrop-radio-rtl.exe --usb 2357:0150` after a WinUSB binding. On-demand only: binding and takeover need administrator rights, the card is offline while AirDrop has it, and it is handed back to the Realtek / TP-Link driver afterwards. Two-way AirDrop is tested with an iPhone (PC→iPhone ~2.5 MB/s, iPhone→PC ~11 MB/s), so the tier is a provisional Silver; it becomes Gold once TX is stable and Wi-Fi hand-back works. The **Realtek RTL8821CU** (USB, `0BDA:C820`, `MI_02` WLAN function) is driven by the same `nekodrop-radio-rtl.exe --usb 0bda:c820` (devourer's Jaguar2 HAL, 40 MHz HT MCS7/40 on 5 GHz / 20 MHz on 2.4 GHz, one spatial stream), on-demand only and experimental; it needs `DEVOURER_JAGUAR2_8821C`, enabled together with the RTL8821CU bring-up fixes by `scripts/patch-radio-8821cu.py`. A second experimental USB card, the **Realtek RTL8821CU (USB, `0BDA:C820`)**, is covered by the warning below.
+## Privacy
 
-> **RTL8821CU warning:** **disable the card's built-in `MI_00` Bluetooth and use an external BLE adapter with the LE peripheral role.** With the Realtek Bluetooth driver enabled the radio stalls at `polling FW boot`, and the card's built-in Bluetooth does not support the LE peripheral role, so the adapter can install while discovery stays empty. On-demand only (5 GHz 40 MHz HT MCS7/40, 2.4 GHz 20 MHz); measured about 1.5–2.9 MB/s; still experimental.
-
-> **Promotion & demotion:** Any card advances tiers (Bronze → Silver → Gold → Platinum → Diamond) once verified with real-hardware diagnostic reports and throughput measurements meeting that tier's criteria; cards with serious unmaintained regressions may be demoted.
-> Unlisted cards are not supported for AWDL. Full PCI IDs, firmware, and porting guide: **[Card compatibility](docs/COMPATIBILITY.md)** · **[Card status & porting a new card](docs/CARDS.md)**.
-
-## Adapt your Wi-Fi card
-
-If your adapter is missing from the compatibility list, use the repository's [**`add-wifi-card` skill**](.agents/skills/add-wifi-card/SKILL.md), or hand the job to the open-source [**`wifi-card-adapter` agent**](.claude/agents/wifi-card-adapter.md).
-
-- The **skill** is the method: identify the chip and board revision, decide whether an existing backend can drive it or what must be ported, then build and test both directions of AirDrop and Windows Wi-Fi recovery. It works in stages: bring-up (On-Demand) → throughput (Block Ack / A-MPDU, and [how to tell an air-limited link from a supply-limited one](.agents/skills/add-wifi-card/references/throughput.md)) → Concurrent mode → sleep, scan, stop and hand-back reliability. It includes [a workflow for testing remotely with the card's owner](.agents/skills/add-wifi-card/references/field-testing.md).
-- The **agent** runs that skill end to end: it reads the hardware ID or issue, assesses before editing, runs the offline checks, and ends with a summary of the change and a test script for the card's owner. It never installs drivers or starts a radio on your PC unless you ask and confirm that it is the test machine.
-
-1. Clone the source and open the `nekodrop` repository root in your coding assistant. The skill comes with the checkout and needs no separate installation.
-
-   ```powershell
-   git clone https://github.com/zheznanohana/nekodrop.git
-   cd nekodrop
-   ```
-
-2. Copy the first full hardware ID from **Device Manager → Network adapters → card properties → Details → Hardware Ids** and note your Windows version. You can also collect this information with the [diagnostic report](docs/SUPPORT.md#reporting-a-problem-the-diagnostic-report).
-3. In Claude Code, say "use wifi-card-adapter to adapt my card" to hand it to the agent, or run `/add-wifi-card` to go step by step; in Codex, run `$add-wifi-card`. For other assistants, point them to [`.agents/skills/add-wifi-card/SKILL.md`](.agents/skills/add-wifi-card/SKILL.md). You can also follow the guide manually.
-4. Rather not do it yourself? Open a [**New Wi-Fi card** issue](../../issues/new?template=new_card.yml) with the hardware ID and a diagnostic report, and say whether you can test builds.
-
-> Use `add-wifi-card` to assess and adapt my Wi-Fi card. Its hardware ID is `<full hardware ID>` and my Windows version and build are `<version and build>`. First check whether an existing backend applies, with two-way AirDrop in On-Demand mode as the initial goal.
-
-Support depends on testing the target card on Windows. A different chip, bus or firmware interface may need a separate port. If you plan to purchase an adapter to port and test it for the community, see the **[Hardware Subsidy Program & Transparency Log](docs/SPONSOR.md)** to apply for a hardware subsidy.
-
-## Install & Restore
-
-> [!WARNING]
-> **Disclaimer:** Installing or using nekodrop replaces or takes over your Wi-Fi card driver and system networking components, which carries a risk of Wi-Fi issues, driver conflicts, or other system problems. **It is strongly recommended to create a Windows System Restore Point before installing or upgrading** (Start menu → "Create a restore point" → enable protection for your system drive → "Create") and back up important data. This software is provided "as is", without warranty of any kind; you use it at your own risk.
-
-1. Requirements: **Windows 10 2004+ / Windows 11 x64**, a supported Wi-Fi card, Bluetooth enabled.
-2. Download `nekodrop-<version>-setup.exe` from **[Releases](../../releases/latest)** or the official website **[nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/en/)** and run it. *(`v3.3+` installers are only ~**19 MB** and fetch only your card's Wi-Fi firmware with SHA-256 verification on first install. Installers are signed via SignPath — currently using a test certificate, see [Code signing policy](docs/CODE-SIGNING.md); if Windows SmartScreen prompts, click **More info → Run anyway**. See the [privacy notice](docs/PRIVACY.md) for full network transparency.)*
-3. Click the purple cat in the tray and turn on **Allow receiving**. On your iPhone, set AirDrop to **Everyone for 10 Minutes** (or sign in with Apple ID for **Contacts Only**).
-4. To enable **OPPO Share**, **Xiaomi Share**, **Quick Share**, **Huawei Share**, **LocalSend**, or **Relay rules**, open **Settings → Sharing & relay**. (From preview 2.7.4 a new install has only AirDrop: turn the module on in **Settings → Plugins** first; updates keep everything you had.)
-
-**Something broke?** Start menu → **nekodrop - restore Windows Wi-Fi** returns your Wi-Fi card to Windows immediately. More: [Troubleshooting](docs/SUPPORT.md).
-
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/gpui-home-en.png" width="295" alt="New Rust + GPUI main panel: radar, drag-and-drop, and recent transfers"><br><sub>New GPUI home: Fluent backdrop, radar & drag-and-drop</sub></td>
-    <td align="center"><img src="docs/screenshots/gpui-settings-en.png" width="460" alt="New Rust + GPUI unified expandable settings window"><br><sub>Unified sidebar expanded: Mica backdrop, accent colors & live corner radius</sub></td>
-  </tr>
-</table>
-
-More screenshots and every feature: [Using nekodrop](docs/USAGE.md).
-
-## Documentation
-
-| Document | Contents |
-|---|---|
-| [Using nekodrop](docs/USAGE.md) | Features, install details, modes, Wi-Fi security, Contacts Only, OPPO Share / LocalSend / Relay, updates, uninstall |
-| [Troubleshooting](docs/SUPPORT.md) | Common issues, one-click restore, generating a redacted diagnostic report |
-| [Card compatibility](docs/COMPATIBILITY.md) · [Card status](docs/CARDS.md) | Full PCI IDs, firmware, per-card notes, and how to port a new card |
-| [Supported file types](docs/FILE-TYPES.md) | File/folder send rules and limitations |
-| [Architecture overview](docs/ARCHITECTURE.md) · [How it works](docs/HOW-IT-WORKS.md) | Rust architecture, internals, project status, building from source |
-| [Credits](docs/CREDITS.md) | Contributors, upstream code sources, licenses |
-| [Hardware Subsidy Program & Transparency Log](docs/SPONSOR.md) | Wi-Fi card subsidy rules, application workflow, and public income/payout log |
-| [Module guide](docs/MODULE-GUIDE.md) · [Module reference](docs/PLUGINS.md) | Writing a module, permissions and settings, getting into the plugin store |
-| [Privacy](docs/PRIVACY.md) | Where nekodrop connects and what it sends |
-| [Changelog](CHANGELOG.md) | Full Stable & Preview release history |
-
-## Community
-
-Join the nekodrop QQ group to chat and share hardware test logs: **1137780084**
-
-Community link: [LINUX DO](https://linux.do/).
-
-UI translations (Traditional Chinese, Japanese, Korean, French, Spanish, Russian, Ukrainian) live on [Crowdin](https://crowdin.com/project/nekodrop). New strings are first filled in by AI and left unapproved; native speakers are welcome to review and improve them right in the browser.
-
-Bug reports with a [diagnostic report](docs/SUPPORT.md#reporting-a-problem-the-diagnostic-report) are welcome in [Issues](../../issues).
-
-## Sponsor
-
-Donations are dedicated primarily to subsidizing Wi-Fi card purchases for community contributors adapting and testing new adapters on real hardware. Rules and all income/payout records are published in the **[Hardware Subsidy Program & Transparency Log](docs/SPONSOR.md)**.
-
-<a href="https://buymeacoffee.com/nanohana"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-nanohana-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
-<a href="https://afdian.com/a/nanohana"><img alt="Afdian" src="https://img.shields.io/badge/Afdian-nanohana-946ce6?style=for-the-badge"></a>
+There is no Z Drop account and no Z Drop server. Transfers go directly between your devices. [Every connection the app can make](docs/PRIVACY.md) is listed.
 
 ## License
 
-**GPL-2.0** ([LICENSE](LICENSE)), with a [GPUI linking exception](docs/GPUI.md#gplv2-linking-exception) for the desktop client. [Third-party licenses](docs/CREDITS.md#license) remain unchanged.
+[GPL-2.0](LICENSE), with a [GPUI linking exception](docs/GPUI.md#gplv2-linking-exception) for the desktop client. [Third-party licenses](docs/CREDITS.md#license) are unchanged. There is no warranty.
 
-### Disclaimer
-
-- **Independent Project & Trademarks**: nekodrop is an independent open-source project and is not affiliated with, sponsored by, or endorsed by Apple, Microsoft, Google, Huawei, Xiaomi, OPPO, vivo, Honor, Intel, MediaTek, Realtek, or any other device or chipset vendor. AirDrop, iPhone, iPad, and Mac are trademarks of Apple Inc.; Windows is a trademark of Microsoft Corporation; Intel is a trademark of Intel Corporation; Quick Share, Huawei Share, Xiaomi Share, LocalSend, and all other names belong to their respective owners and are used strictly for descriptive compatibility purposes.
-- **Interoperability & Compliance**: This project is built solely from publicly available open-source drivers, public protocol documentation, and interoperability research, and contains no confidential or NDA-restricted vendor source code or internal documentation. Users are responsible for complying with all applicable local radio-frequency, cybersecurity, and legal regulations.
-- **Optional Accounts, Plugins & Distribution**: Optional sign-in features (such as Contacts Only) are strictly opt-in and communicate directly from your local machine to the respective official services; this project does not collect, store, or relay user credentials or transferred files. Third-party plugins, themes, and any binaries distributed outside this repository's official [GitHub Releases](https://github.com/zheznanohana/nekodrop/releases) or official website [nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/en/) are solely the responsibility of their respective publishers and are unaffiliated with this project.
-- **No Warranty**: nekodrop temporarily takes over your Wi-Fi adapter via a user-mode proxy while running. It is experimental software provided "AS IS" under GPL-2.0 without warranty of any kind, express or implied. You assume all risks of network disruption, system instability, data loss, or compatibility issues arising from its use.
-
-## Contributors
-
-<a href="https://github.com/zheznanohana/nekodrop/graphs/contributors">
-  <img alt="nekodrop · GitHub Contributors" src="https://contrib.rocks/image?repo=zheznanohana/NekoDrop&amp;columns=21&amp;max=500" width="100%" />
-</a>
-
-## Projects used and referenced
-
-nekodrop builds on the work of these open-source projects.
-
-- **Code used, ported or bundled**: [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) · [winawdl](https://github.com/raph559/winawdl) · [devourer](https://github.com/raph559/devourer) · [OWL](https://github.com/seemoo-lab/owl) · [DropBridge](https://github.com/ndpyzwy-0w0/DropBridge) · [WirDrop](https://github.com/JungyoKim/WirDrop) · [anDrop](https://github.com/TakeruF/androp) · [quickshare-cli-py](https://github.com/adityatelange/quickshare-cli-py) · [HyperClix](https://github.com/ZeroFormStudio/HyperClix) · [GPUI](https://github.com/zed-industries/zed) · [QRCoder](https://github.com/codebude/QRCoder) · [Wintun](https://www.wintun.net/) · [TAP-Windows6](https://github.com/OpenVPN/tap-windows6)
-- **Studied as references**: [OpenDrop](https://github.com/seemoo-lab/opendrop) · [owly](https://github.com/t4t5/owly) · [MTA-rs](https://github.com/TongWei-TV/MTA-rs) · [mtapy](https://github.com/est/mtapy) · [open_share_me](https://github.com/victorlpgazolli/open_share_me) · [Argus](https://github.com/Ray-lea/Argus) · [Windows-driver-samples](https://github.com/microsoft/Windows-driver-samples) · OpenBSD `iwx(4)` · Linux `iwlwifi`
-
-[What each one is used for, with licenses](docs/CREDITS.md#where-the-code-comes-from)
-
-## Star History
-
-<a href="https://star-history.com/#zheznanohana/nekodrop&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date" />
-  </picture>
-</a>
+Z Drop is not affiliated with or endorsed by Apple, Google, Microsoft, Huawei, Xiaomi, OPPO, or any other device or chipset vendor. Product names belong to their owners.

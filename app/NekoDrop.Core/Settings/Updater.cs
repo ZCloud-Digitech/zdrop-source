@@ -1,3 +1,4 @@
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
@@ -16,7 +17,7 @@ namespace NekoDrop;
 
 /// <summary>
 /// Software update from the project's GitHub releases: finds a newer
-/// nekodrop-X.Y.Z-setup.exe, downloads it, checks its SHA-256 against the
+/// zdrop-X.Y.Z-setup.exe, downloads it, checks its SHA-256 against the
 /// digest GitHub publishes for the asset, and runs it (Windows asks for
 /// administrator rights). Nothing installs without the user choosing to.
 /// When github.com cannot deliver the file, a GitHub mirror may (see
@@ -24,17 +25,17 @@ namespace NekoDrop;
 /// </summary>
 public static class Updater
 {
-    const string ReleasesApi = "https://api.github.com/repos/zheznanohana/nekodrop/releases?per_page=15";
-    const string ReleasesAtom = "https://github.com/zheznanohana/nekodrop/releases.atom";
-    const string ReleasesLatest = "https://github.com/zheznanohana/nekodrop/releases/latest";
-    const string TagUrlPrefix = "https://github.com/zheznanohana/nekodrop/releases/tag/";
-    const string DownloadUrlPrefix = "https://github.com/zheznanohana/nekodrop/releases/download/";
-    public const string ReleasesPage = "https://github.com/zheznanohana/nekodrop/releases";
+    const string ReleasesApi = "https://api.github.com/repos/Shameer28tm/zdrop/releases?per_page=15";
+    const string ReleasesAtom = "https://github.com/Shameer28tm/zdrop/releases.atom";
+    const string ReleasesLatest = "https://github.com/Shameer28tm/zdrop/releases/latest";
+    const string TagUrlPrefix = "https://github.com/Shameer28tm/zdrop/releases/tag/";
+    const string DownloadUrlPrefix = "https://github.com/Shameer28tm/zdrop/releases/download/";
+    public const string ReleasesPage = "https://github.com/Shameer28tm/zdrop/releases";
 
     /// <summary>
     /// The public GitHub mirrors the source picker offers, in order ("镜像源 1",
     /// "镜像源 2"): the installer URL is appended to the prefix
-    /// ("https://gh-proxy.com/" + "https://github.com/.../nekodrop-2.6.5-setup.exe").
+    /// ("https://gh-proxy.com/" + "https://github.com/.../zdrop-2.6.5-setup.exe").
     /// They only carry bytes; the SHA-256 always comes from GitHub's release
     /// metadata, so a mirror can neither substitute nor fake a build. Mirrors also
     /// see this PC's address, and no two are equally fast or alive on a given day.
@@ -159,11 +160,11 @@ public static class Updater
             {
                 var name = (string?)a?["name"] ?? "";
                 var digest = (string?)a?["digest"] ?? "";
-                if (!name.StartsWith("nekodrop-", StringComparison.Ordinal) || !name.EndsWith("-setup.exe", StringComparison.Ordinal)) continue;
+                if (!name.StartsWith("zdrop-", StringComparison.Ordinal) || !name.EndsWith("-setup.exe", StringComparison.Ordinal)) continue;
                 // An installer without a published digest is never run.
                 if (!digest.StartsWith("sha256:", StringComparison.Ordinal)) continue;
                 var url = (string?)a?["browser_download_url"] ?? "";
-                if (!url.StartsWith("https://github.com/zheznanohana/nekodrop/releases/download/", StringComparison.Ordinal)) continue;
+                if (!url.StartsWith("https://github.com/Shameer28tm/zdrop/releases/download/", StringComparison.Ordinal)) continue;
                 if (best is null || v > best.Version)
                     best = new Release(v, tag, url, digest["sha256:".Length..].ToLowerInvariant(), preview, (string?)r["html_url"] ?? "");
             }
@@ -252,7 +253,7 @@ public static class Updater
                     : await FindExpandedAssetDigest(http, tag, ver, ct);
                 if (sha is not null)
                 {
-                    var dlUrl = $"{DownloadUrlPrefix}{tag}/nekodrop-{ver}-setup.exe";
+                    var dlUrl = $"{DownloadUrlPrefix}{tag}/zdrop-{ver}-setup.exe";
                     return (true, new Release(ver, tag, dlUrl, sha, isPreview, pageUrl), tag, pageUrl);
                 }
             }
@@ -276,7 +277,7 @@ public static class Updater
             req.Headers.Accept.ParseAdd("text/html");
             using var resp = await http.SendAsync(req, ct);
             if (!resp.IsSuccessStatusCode) return null;
-            return DigestFromExpandedAssets(await resp.Content.ReadAsStringAsync(ct), $"nekodrop-{version}-setup.exe");
+            return DigestFromExpandedAssets(await resp.Content.ReadAsStringAsync(ct), $"zdrop-{version}-setup.exe");
         }
         catch (Exception) { return null; }
     }
@@ -468,7 +469,7 @@ public static class Updater
     {
         var dir = Path.Combine(Path.GetTempPath(), "nekodrop-update");
         Directory.CreateDirectory(dir);
-        var path = Path.Combine(dir, $"nekodrop-{r.Version}-setup.exe");
+        var path = Path.Combine(dir, $"zdrop-{r.Version}-setup.exe");
         using var http = MakeClient(TimeSpan.FromMinutes(10));
         var errors = new List<string>();
         foreach (var attempt in DownloadSources(r.Url, source))

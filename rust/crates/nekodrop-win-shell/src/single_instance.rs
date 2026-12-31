@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Single-instance mutex (`Local\nekodrop-ui`), `nekodrop-ui-<SID>` NamedPipe forwarding,
 //! and `AllowSetForegroundWindow(ASFW_ANY)` (`app/client/App.cs`).
 
@@ -156,7 +157,7 @@ pub fn acquire_or_forward_with_global(
                 if err == ERROR_ACCESS_DENIED {
                     return Err(io::Error::new(
                         io::ErrorKind::AlreadyExists,
-                        "nekodrop is already running in another Windows session",
+                        "Z Drop is already running in another Windows session",
                     ));
                 }
                 return Err(io::Error::from_raw_os_error(err as i32));
@@ -167,7 +168,7 @@ pub fn acquire_or_forward_with_global(
                 CloseHandle(handle);
                 return Err(io::Error::new(
                     io::ErrorKind::AlreadyExists,
-                    "nekodrop is already running in another Windows session",
+                    "Z Drop is already running in another Windows session",
                 ));
             }
             gh

@@ -1,4 +1,5 @@
 # Installs nekodrop from the staged folder it sits in. Changes, in order:
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 #   1. copies the files to %ProgramFiles%\nekodrop
 #   2. makes a code-signing certificate on this PC, trusts it, signs the
 #      register-proxy driver with it and deletes its private key (nothing else
@@ -328,8 +329,8 @@ function Get-RadioPlan($Devices) {
 }
 $Be211UnsupportedMessage = 'This PC has an Intel BE211 (PCI\VEN_8086&DEV_A840). It uses a WH radio and different firmware from the BE201; nekodrop does not support it.'
 $NoSupportedCard = 'This PC has no Wi-Fi card nekodrop supports (Intel AX201, AX200, AX203, AX210, AX211, AX411, 9560 on Qu, BE200/BE201 (experimental), Realtek RTL8821CE/RTL8852BE/RTL8852CE/RTL8922AE, MediaTek MT7902/MT7920/MT7921/MT7922/MT7925/MT7927 (experimental), or Qualcomm WCN7850); nekodrop cannot run here.'
-$ReportUrl = 'https://github.com/zheznanohana/nekodrop/blob/main/installer/report.ps1'
-$IssuesUrl = 'https://github.com/zheznanohana/nekodrop/issues'
+$ReportUrl = 'https://github.com/Shameer28tm/zdrop/blob/main/installer/report.ps1'
+$IssuesUrl = 'https://github.com/Shameer28tm/zdrop/issues'
 # Adapter names that say wireless. As report.ps1: not bare "Killer" (its
 # Ethernet chips E2600/E3100 use it too). The CJK words are \u escapes so this
 # file stays ASCII: Windows PowerShell 5.1 reads a file without a BOM in the

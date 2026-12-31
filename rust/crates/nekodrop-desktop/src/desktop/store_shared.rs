@@ -1,3 +1,4 @@
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 use super::*;
 use nekodrop_contracts::plugin_manifest::{permissions, PluginManifest};
 use nekodrop_core::{
@@ -285,7 +286,7 @@ impl Desktop {
                             m.permissions.join(", ")
                         );
                         let answer = rfd::AsyncMessageDialog::new()
-                            .set_title("NekoDrop")
+                            .set_title("Z Drop")
                             .set_description(prompt)
                             .set_buttons(rfd::MessageButtons::OkCancel)
                             .show()

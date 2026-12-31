@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 #![windows_subsystem = "windows"]
 use gpui::{prelude::*, *};
 use nekodrop_core::{
@@ -574,7 +575,7 @@ impl Ui {
                 win.set_window_title(&if child.demo {
                     L::t("demo.windowTitle")
                 } else {
-                    "nekodrop".to_owned()
+                    "Z Drop".to_owned()
                 });
                 #[cfg(test)]
                 if let Ok(title)=std::env::var("NEKODROP_QA_TITLE"){win.set_window_title(&title);}
@@ -843,7 +844,7 @@ fn main() {
             Err(e) => {
                 if !background {
                     rfd::MessageDialog::new()
-                        .set_title("NekoDrop")
+                        .set_title("Z Drop")
                         .set_description(L::f("err.singleInstance", &[&e]))
                         .show();
                 }

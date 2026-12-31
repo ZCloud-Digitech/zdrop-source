@@ -10,6 +10,8 @@
 
 ### 中文
 
+- **Z Drop**：Z Cloud Digitech 发布的 nekodrop 3.8.8 修改版。更换名称、图标、更新来源和网站；「反馈问题」改为打开 GitHub Issues，不再上传诊断。
+
 #### 网卡与无线
 
 - **Qualcomm WCN7850（`17AA:E0E6`，ThinkPad T14s Gen 6 / NCM825）**：新增已实测 OEM 板型自动接管与精确 BDF 匹配；`qcaradio` 默认启用 `AlignAuto` 内存对齐策略（大于 512 KiB 的首轮 WLFW 段按 2 的幂对齐，`<= 512 KiB` 分片保持 64 KiB），修复高内存连续主机上首轮 `QMI RESPOND_MEM` 触发固件 `SYSERR` 的问题（#891，感谢 @Sailiono）。
@@ -26,6 +28,8 @@
 - **Windows 11 register-proxy 离线验证脚本**：完善写入被中断时的临时目录清理并改用校验后的输出路径（#884，感谢 @monnyschouten94-arch）。
 
 ### English
+
+- **Z Drop**: a modified version of nekodrop 3.8.8, published by Z Cloud Digitech. New name, icon, update source and website. **Report bug** now opens GitHub Issues instead of uploading diagnostics.
 
 #### Adapters & Radio
 

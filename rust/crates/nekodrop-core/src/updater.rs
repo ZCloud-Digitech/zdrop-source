@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Software update metadata parsing, channel selection, proxy resolution, and
 //! SHA-256 verification matching `app/NekoDrop.Core/Settings/Updater.cs`.
 
@@ -14,13 +15,13 @@ use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 pub const RELEASES_API: &str =
-    "https://api.github.com/repos/zheznanohana/nekodrop/releases?per_page=15";
-pub const RELEASES_ATOM: &str = "https://github.com/zheznanohana/nekodrop/releases.atom";
-pub const RELEASES_LATEST: &str = "https://github.com/zheznanohana/nekodrop/releases/latest";
-pub const TAG_URL_PREFIX: &str = "https://github.com/zheznanohana/nekodrop/releases/tag/";
+    "https://api.github.com/repos/Shameer28tm/zdrop/releases?per_page=15";
+pub const RELEASES_ATOM: &str = "https://github.com/Shameer28tm/zdrop/releases.atom";
+pub const RELEASES_LATEST: &str = "https://github.com/Shameer28tm/zdrop/releases/latest";
+pub const TAG_URL_PREFIX: &str = "https://github.com/Shameer28tm/zdrop/releases/tag/";
 pub const DOWNLOAD_URL_PREFIX: &str =
-    "https://github.com/zheznanohana/nekodrop/releases/download/";
-pub const RELEASES_PAGE: &str = "https://github.com/zheznanohana/nekodrop/releases";
+    "https://github.com/Shameer28tm/zdrop/releases/download/";
+pub const RELEASES_PAGE: &str = "https://github.com/Shameer28tm/zdrop/releases";
 
 /// Public GitHub mirrors offered when github.com cannot deliver the installer bytes.
 /// The SHA-256 digest always comes from GitHub's release metadata, never from a mirror.
@@ -129,7 +130,7 @@ fn is_sha256_hex(s: &str) -> bool {
 
 /// Parses GitHub `/releases` JSON and returns the newest eligible installer release
 /// strictly newer than `current`. Never returns a release without a `sha256:` digest
-/// or a valid `github.com/zheznanohana/nekodrop/releases/download/` asset URL.
+/// or a valid `github.com/Shameer28tm/zdrop/releases/download/` asset URL.
 pub fn parse_releases(
     json: &str,
     current: NumericVersion,
@@ -165,7 +166,7 @@ pub fn parse_releases(
         };
         for a in assets {
             let name = a.get("name").and_then(|v| v.as_str()).unwrap_or("");
-            if !name.starts_with("nekodrop-") || !name.ends_with("-setup.exe") {
+            if !name.starts_with("zdrop-") || !name.ends_with("-setup.exe") {
                 continue;
             }
             let digest = a.get("digest").and_then(|v| v.as_str()).unwrap_or("");
@@ -478,7 +479,7 @@ pub fn parse_atom_latest(atom_xml: &str, tag_url_prefix: &str) -> Option<(String
 
 /// Finds the first tag + release URL on the `/releases` HTML listing page.
 pub fn parse_releases_page_latest(html: &str, tag_url_prefix: &str) -> Option<(String, String)> {
-    let tag_re = Regex::new(r#"/zheznanohana/nekodrop/releases/tag/(v?\d+(?:\.\d+){1,3})""#).ok()?;
+    let tag_re = Regex::new(r#"/Shameer28tm/zdrop/releases/tag/(v?\d+(?:\.\d+){1,3})""#).ok()?;
     let caps = tag_re.captures(html)?;
     let tag = caps[1].to_string();
     let url = format!("{tag_url_prefix}{tag}");
@@ -598,7 +599,7 @@ fn parse_releases_with_prefix(
         };
         for a in assets {
             let name = a.get("name").and_then(|v| v.as_str()).unwrap_or("");
-            if !name.starts_with("nekodrop-") || !name.ends_with("-setup.exe") {
+            if !name.starts_with("zdrop-") || !name.ends_with("-setup.exe") {
                 continue;
             }
             let digest = a.get("digest").and_then(|v| v.as_str()).unwrap_or("");
@@ -887,14 +888,14 @@ async fn find_newer_from_web(
             {
                 if resp.status().is_success() {
                     if let Ok(frag) = resp.text().await {
-                        sha = digest_from_expanded_assets(&frag, &format!("nekodrop-{ver}-setup.exe"));
+                        sha = digest_from_expanded_assets(&frag, &format!("zdrop-{ver}-setup.exe"));
                     }
                 }
             }
         }
         if let Some(sha) = sha {
             let dl_url = format!(
-                "{}{tag}/nekodrop-{ver}-setup.exe",
+                "{}{tag}/zdrop-{ver}-setup.exe",
                 endpoints.download_url_prefix
             );
             return (
@@ -925,7 +926,7 @@ pub async fn download_verified_installer(
     progress: Option<&(dyn Fn(DownloadProgress) + Send + Sync)>,
 ) -> Result<PathBuf, String> {
     fs::create_dir_all(dest_dir).map_err(|e| format!("create update dir: {e}"))?;
-    let path = dest_dir.join(format!("nekodrop-{}-setup.exe", release.version));
+    let path = dest_dir.join(format!("zdrop-{}-setup.exe", release.version));
     let http = build_http_client(Duration::from_secs(600), "nekodrop-updater")?;
     let mut errors = Vec::new();
 
@@ -1141,33 +1142,33 @@ mod tests {
                 "tag_name": "v3.0.2-alpha",
                 "draft": false,
                 "prerelease": true,
-                "html_url": "https://github.com/zheznanohana/nekodrop/releases/tag/v3.0.2-alpha",
+                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.2-alpha",
                 "assets": [{
-                    "name": "nekodrop-3.0.2-alpha-setup.exe",
+                    "name": "zdrop-3.0.2-alpha-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.0.2-alpha/nekodrop-3.0.2-alpha-setup.exe"
+                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.2-alpha/zdrop-3.0.2-alpha-setup.exe"
                 }]
             },
             {
                 "tag_name": "v3.0.3",
                 "draft": false,
                 "prerelease": true,
-                "html_url": "https://github.com/zheznanohana/nekodrop/releases/tag/v3.0.3",
+                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.3",
                 "assets": [{
-                    "name": "nekodrop-3.0.3-setup.exe",
+                    "name": "zdrop-3.0.3-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.0.3/nekodrop-3.0.3-setup.exe"
+                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.3/zdrop-3.0.3-setup.exe"
                 }]
             },
             {
                 "tag_name": "v3.0.2",
                 "draft": false,
                 "prerelease": false,
-                "html_url": "https://github.com/zheznanohana/nekodrop/releases/tag/v3.0.2",
+                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.2",
                 "assets": [{
-                    "name": "nekodrop-3.0.2-setup.exe",
+                    "name": "zdrop-3.0.2-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.0.2/nekodrop-3.0.2-setup.exe"
+                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.2/zdrop-3.0.2-setup.exe"
                 }]
             }
         ])
@@ -1203,23 +1204,23 @@ mod tests {
 
     #[test]
     fn strip_xml_control_chars_and_expanded_assets_digest() {
-        let dirty = "<feed>\u{0001}<link href=\"https://github.com/zheznanohana/nekodrop/releases/tag/v3.2.4\"/></feed>";
+        let dirty = "<feed>\u{0001}<link href=\"https://github.com/Shameer28tm/zdrop/releases/tag/v3.2.4\"/></feed>";
         let clean = strip_invalid_xml_chars(dirty);
         assert!(!clean.contains('\u{0001}'));
         assert_eq!(
             parse_atom_latest(dirty, TAG_URL_PREFIX),
             Some((
                 "v3.2.4".into(),
-                "https://github.com/zheznanohana/nekodrop/releases/tag/v3.2.4".into()
+                "https://github.com/Shameer28tm/zdrop/releases/tag/v3.2.4".into()
             ))
         );
 
         let sha = "b".repeat(64);
         let html = format!(
-            r#"<ul><li><a href="/zheznanohana/nekodrop/releases/download/v3.2.4/nekodrop-3.2.4-setup.exe">setup</a><span>sha256:{sha}</span></li></ul>"#
+            r#"<ul><li><a href="/Shameer28tm/zdrop/releases/download/v3.2.4/zdrop-3.2.4-setup.exe">setup</a><span>sha256:{sha}</span></li></ul>"#
         );
         assert_eq!(
-            digest_from_expanded_assets(&html, "nekodrop-3.2.4-setup.exe"),
+            digest_from_expanded_assets(&html, "zdrop-3.2.4-setup.exe"),
             Some(sha)
         );
     }
@@ -1241,9 +1242,9 @@ mod tests {
             "prerelease": false,
             "html_url": format!("{base}/releases/tag/v3.9.9"),
             "assets": [{
-                "name": "nekodrop-3.9.9-setup.exe",
+                "name": "zdrop-3.9.9-setup.exe",
                 "digest": format!("sha256:{sha}"),
-                "browser_download_url": format!("{base}/releases/download/v3.9.9/nekodrop-3.9.9-setup.exe")
+                "browser_download_url": format!("{base}/releases/download/v3.9.9/zdrop-3.9.9-setup.exe")
             }]
         }])
         .to_string();
@@ -1271,7 +1272,7 @@ mod tests {
                         );
                         let _ = sock.write_all(resp.as_bytes()).await;
                     }
-                } else if first.contains("nekodrop-3.9.9-setup.exe") {
+                } else if first.contains("zdrop-3.9.9-setup.exe") {
                     let hdr = format!(
                         "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n",
                         srv_bytes.len()

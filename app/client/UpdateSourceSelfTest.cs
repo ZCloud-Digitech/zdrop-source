@@ -1,3 +1,4 @@
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 // SPDX-License-Identifier: GPL-2.0-only
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace NekoDrop;
 /// </summary>
 static class UpdateSourceSelfTest
 {
-    const string Url = "https://github.com/zheznanohana/nekodrop/releases/download/v9.9.9/nekodrop-9.9.9-setup.exe";
+    const string Url = "https://github.com/Shameer28tm/zdrop/releases/download/v9.9.9/zdrop-9.9.9-setup.exe";
     static readonly string M1 = Updater.Mirrors[0] + Url;
     static readonly string M2 = Updater.Mirrors[1] + Url;
 
@@ -49,22 +50,22 @@ static class UpdateSourceSelfTest
         // The rate-limited path (#274): the digest lives in the expanded-asset
         // fragment, next to the setup row rather than the release page.
         const string fragment = """
-            <ul><li class="Box-row"><a href="/r/releases/download/v9.9.9/nekodrop-9.9.9-setup.exe.asc">sig</a>
+            <ul><li class="Box-row"><a href="/r/releases/download/v9.9.9/zdrop-9.9.9-setup.exe.asc">sig</a>
             <span>sha256:1111111111111111111111111111111111111111111111111111111111111111</span></li>
-            <li class="Box-row"><a href="/r/releases/download/v9.9.9/nekodrop-9.9.9-setup.exe">setup</a>
+            <li class="Box-row"><a href="/r/releases/download/v9.9.9/zdrop-9.9.9-setup.exe">setup</a>
             <span>sha256:ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789</span></li></ul>
             """;
-        Check("digest comes from the setup row", Updater.DigestFromExpandedAssets(fragment, "nekodrop-9.9.9-setup.exe") == "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789");
-        Check("no setup asset, no digest", Updater.DigestFromExpandedAssets(fragment, "nekodrop-1.0.0-setup.exe") is null);
-        Check("junk fragment, no digest", Updater.DigestFromExpandedAssets("<html>nope</html>", "nekodrop-9.9.9-setup.exe") is null);
+        Check("digest comes from the setup row", Updater.DigestFromExpandedAssets(fragment, "zdrop-9.9.9-setup.exe") == "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789");
+        Check("no setup asset, no digest", Updater.DigestFromExpandedAssets(fragment, "zdrop-1.0.0-setup.exe") is null);
+        Check("junk fragment, no digest", Updater.DigestFromExpandedAssets("<html>nope</html>", "zdrop-9.9.9-setup.exe") is null);
 
         // The preview fallback reads releases.atom; a release note with a raw 0x0C
         // (form feed) makes it invalid XML, so the feed is cleaned before parsing.
         Check("control characters are stripped", Updater.StripInvalidXmlChars("a\u000Cb\u0000c\td\ne") == "abc\td\ne");
-        const string dirtyAtom = "<feed xmlns=\"http://www.w3.org/2005/Atom\"><entry><link href=\"https://github.com/zheznanohana/nekodrop/releases/tag/v9.9.9\"/></entry><content>bad \u000C char</content></feed>";
+        const string dirtyAtom = "<feed xmlns=\"http://www.w3.org/2005/Atom\"><entry><link href=\"https://github.com/Shameer28tm/zdrop/releases/tag/v9.9.9\"/></entry><content>bad \u000C char</content></feed>";
         var (_, atomTag, _) = Updater.BestTagFromAtom(dirtyAtom);
         Check("dirty atom still yields its tag", atomTag == "v9.9.9");
-        const string tagPage = "<a href=\"/zheznanohana/nekodrop/releases/tag/v9.9.9\">x</a><a href=\"/zheznanohana/nekodrop/releases/tag/v1.0.0\">";
+        const string tagPage = "<a href=\"/Shameer28tm/zdrop/releases/tag/v9.9.9\">x</a><a href=\"/Shameer28tm/zdrop/releases/tag/v1.0.0\">";
         var (_, pageTag, _) = Updater.BestTagFromPage(tagPage);
         Check("releases page yields the newest tag", pageTag == "v9.9.9");
 

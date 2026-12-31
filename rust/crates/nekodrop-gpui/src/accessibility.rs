@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 use super::*;
 
 #[derive(Clone, Default)]
@@ -66,7 +67,7 @@ impl Ui {
         self.body(w, cx)
             .id("nekodrop-window")
             .role(Role::Application)
-            .aria_label("nekodrop")
+            .aria_label("Z Drop")
             .track_focus(&root)
             .tab_stop(false)
             .on_key_down(cx.listener(|s, e: &KeyDownEvent, win, cx| {

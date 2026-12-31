@@ -1,4 +1,5 @@
 # Runs the checks of .github/workflows/build.yml (the "installer" job) on this
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 # Windows machine instead of GitHub, plus the native AirDrop engine's own
 # end-to-end test. Nothing is signed, uploaded or installed.
 #
@@ -125,7 +126,7 @@ if (-not $Quick) {
   }
 
   Step 'SHA-256' {
-    Get-ChildItem build\nekodrop-*-setup.exe, build\nekodrop-*.zip -ErrorAction SilentlyContinue |
+    Get-ChildItem build\zdrop-*-setup.exe, build\nekodrop-*.zip -ErrorAction SilentlyContinue |
       Get-FileHash -Algorithm SHA256 | Format-List | Out-String | Write-Host
   }
 }

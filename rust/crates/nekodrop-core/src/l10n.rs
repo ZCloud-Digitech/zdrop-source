@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! 10-language localization (`zh`, `zh-Hant`, `en`, `fr`, `es`, `ko`, `ja`, `ru`, `uk`, `th`)
 //! and Crowdin `en.json` source export, mirroring `app/NekoDrop.Core/Localization/L10n.cs`.
 
@@ -356,7 +357,7 @@ mod tests {
     fn l10n_self_test_and_formatting() {
         let (langs, count) = L::self_test().expect("all 10 locales valid");
         assert_eq!(langs, 10);
-        assert_eq!(count, 1116);
+        assert_eq!(count, 1118);
         for lang in ["zh", "en", "zh-Hant", "ja", "ko", "es", "fr", "ru", "uk", "th"] {
             assert!(L::t_for(lang, "wifi.unsupported.wapi").contains("WAPI-PSK"));
             assert!(L::t_for(lang, "wifi.unsupported.wapi").contains("WAPI-CERT"));
@@ -382,8 +383,8 @@ mod tests {
         assert_eq!(L::t_for("zh", "about.capture"), "抓取日志");
         assert_eq!(L::t_for("en", "about.updates"), "Update settings");
 
-        assert_eq!(L::t_for("en", "verb"), "Send with nekodrop");
-        assert_eq!(L::t_for("zh", "verb"), "用 nekodrop 发送");
+        assert_eq!(L::t_for("en", "verb"), "Send with Z Drop");
+        assert_eq!(L::t_for("zh", "verb"), "用 Z Drop 发送");
         assert_eq!(L::f_for("en", "send.sending", &[&0.5]), "Sending 50%");
         assert_eq!(L::f_for("zh", "done.items", &[&3]), "3 个项目");
 

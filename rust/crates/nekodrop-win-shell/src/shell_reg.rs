@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Windows shell integration: AUMID, `nekodrop:` / `.nekoplugin` registry,
 //! Run/Startup shortcut with readback verification, SendTo, sparse MSIX `nekodrop.shell`
 //! reconciliation, `--unregister`, and Share target extraction (`app/client/Shell.cs`).
@@ -103,8 +104,8 @@ pub fn register_protocol(exe: &str) {
 
 /// Files Explorer opens with nekodrop: extension, class, class name, argument.
 const PACKAGE_FILES: [(&str, &str, &str, &str); 2] = [
-    (".nekoplugin", "nekodrop.plugin", "nekodrop plugin", "--install-plugin"),
-    (".nekotheme", "nekodrop.theme", "nekodrop theme", "--install-theme"),
+    (".nekoplugin", "nekodrop.plugin", "Z Drop plugin", "--install-plugin"),
+    (".nekotheme", "nekodrop.theme", "Z Drop theme", "--install-theme"),
 ];
 
 pub fn register_plugin_files(exe: &str) {
@@ -160,7 +161,7 @@ pub fn register_identity() {
     if hkcu_get_sz(IDENTITY_KEY, "DisplayName").is_some() {
         return;
     }
-    let _ = hkcu_set_sz(IDENTITY_KEY, "DisplayName", "nekodrop");
+    let _ = hkcu_set_sz(IDENTITY_KEY, "DisplayName", "Z Drop");
 }
 
 pub fn create_shortcut(lnk_path: &Path, target: &Path, args: &str) -> windows::core::Result<()> {

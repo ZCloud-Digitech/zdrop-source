@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! System tray icon (`Shell_NotifyIconW`) and multi-DPI `TrayGlyph` renderer (`app/client/TrayGlyph.cs` & `App.Tray.cs`).
 
 use crate::assets::{NEKODROP_ICO, TRAY_BACKGROUND_PNG, TRAY_RECEIVING_PNG, TRAY_WAITING_PNG};
@@ -495,9 +496,9 @@ pub fn tray_receive_status(snapshot: &ShellUiSnapshot) -> (TrayReceiveState, Str
 
 pub fn tray_hover_text(label: &str) -> String {
     if label.is_empty() {
-        "nekodrop".to_string()
+        "Z Drop".to_string()
     } else {
-        format!("nekodrop — {label}")
+        format!("Z Drop — {label}")
     }
 }
 

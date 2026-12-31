@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 use super::*;
 use nekodrop_core::l10n::L;
 use nekodrop_core::relay::{Relay, RelayEnd, RelayRule};
@@ -686,7 +687,7 @@ impl Ui {
                 ),
             );
             list = list.child(panel(230., mid - 21., 92., 42., 8., CARD));
-            list = list.child(center(276., mid, 88., "nekodrop", 11.5, INK));
+            list = list.child(center(276., mid, 88., "Z Drop", 11.5, INK));
             for (i, e) in srcs.iter().enumerate() {
                 let by = lane_y(i) - 18.;
                 list = list

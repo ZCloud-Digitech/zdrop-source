@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Direct2D / DirectWrite / WIC rendering helpers and layered window surface support.
 
 use crate::contract::RgbaColor;
@@ -443,7 +444,7 @@ pub fn draw_airdrop_mark(
     }
 }
 
-/// Draws the cat silhouette mark matching `app/assets/cat-mark.svg` (32x32 viewBox).
+/// Draws the Z mark matching `app/assets/cat-mark.svg` (32x32 viewBox).
 pub fn draw_cat_mark(
     env: &D2dEnv,
     rt: &ID2D1RenderTarget,
@@ -461,51 +462,16 @@ pub fn draw_cat_mark(
     unsafe {
         if let Ok(path) = env.d2d.CreatePathGeometry() {
             if let Ok(sink) = path.Open() {
-                sink.BeginFigure(p(16.0, 6.32), D2D1_FIGURE_BEGIN_FILLED);
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(17.97, 6.32),
-                    point2: p(19.35, 6.75),
-                    point3: p(20.5, 7.12),
-                });
-                sink.AddLine(p(26.3, 2.46));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(26.96, 1.92),
-                    point2: p(28.0, 2.03),
-                    point3: p(28.1, 3.23),
-                });
-                sink.AddLine(p(28.87, 12.6));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(29.81, 13.78),
-                    point2: p(30.5, 16.1),
-                    point3: p(30.5, 19.0),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(30.5, 26.29),
-                    point2: p(23.59, 29.89),
-                    point3: p(16.0, 29.89),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(8.41, 29.89),
-                    point2: p(1.5, 26.29),
-                    point3: p(1.5, 19.0),
-                });
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(1.5, 16.1),
-                    point2: p(2.19, 13.78),
-                    point3: p(3.13, 12.6),
-                });
-                sink.AddLine(p(3.9, 3.23));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(4.0, 2.03),
-                    point2: p(5.04, 1.92),
-                    point3: p(5.7, 2.46),
-                });
-                sink.AddLine(p(11.5, 7.12));
-                sink.AddBezier(&D2D1_BEZIER_SEGMENT {
-                    point1: p(12.65, 6.75),
-                    point2: p(14.03, 6.32),
-                    point3: p(16.0, 6.32),
-                });
+                sink.BeginFigure(p(5.2, 5.2), D2D1_FIGURE_BEGIN_FILLED);
+                sink.AddLine(p(26.8, 5.2));
+                sink.AddLine(p(26.8, 11.8));
+                sink.AddLine(p(17.2, 20.0));
+                sink.AddLine(p(26.8, 20.0));
+                sink.AddLine(p(26.8, 26.8));
+                sink.AddLine(p(5.2, 26.8));
+                sink.AddLine(p(5.2, 20.2));
+                sink.AddLine(p(14.8, 12.0));
+                sink.AddLine(p(5.2, 12.0));
                 sink.EndFigure(D2D1_FIGURE_END_CLOSED);
                 if sink.Close().is_ok() {
                     if let Ok(b) = brush(rt, fur) {
@@ -515,7 +481,7 @@ pub fn draw_cat_mark(
             }
         }
         if let Ok(eb) = brush(rt, eye) {
-            for (ex, ey) in [(10.82f32, 18.56f32), (21.18f32, 18.56f32)] {
+            for (ex, ey) in [(16.0f32, 16.0f32)] {
                 rt.FillEllipse(
                     &windows::Win32::Graphics::Direct2D::D2D1_ELLIPSE {
                         point: p(ex, ey),

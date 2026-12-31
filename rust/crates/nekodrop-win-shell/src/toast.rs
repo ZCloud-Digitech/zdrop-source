@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! WinRT XML Toast notifications (`Windows.UI.Notifications`) (`app/client/Shell.cs`).
 
 use crate::contract::ToastPayload;
@@ -16,7 +17,7 @@ pub fn blocked_reason(setting: NotificationSetting) -> Option<&'static str> {
     match setting {
         NotificationSetting::Enabled => None,
         NotificationSetting::DisabledForApplication => {
-            Some("nekodrop's notifications are turned off in Windows Settings")
+            Some("Z Drop's notifications are turned off in Windows Settings")
         }
         NotificationSetting::DisabledForUser => {
             Some("notifications are turned off in Windows Settings")

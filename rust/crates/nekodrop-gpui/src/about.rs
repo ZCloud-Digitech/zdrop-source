@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Native About page. The update controls remain in the normal settings draft.
 use super::*;
 use std::sync::Arc;
 
+// Uploads to the original project's server, so Z Drop does not open it.
+#[allow(dead_code)]
 mod feedback;
-const SITE: &str = "https://nekodrop.studiozhe.com/";
-const REPO: &str = "https://github.com/zheznanohana/nekodrop";
-const QQ: &str = "1137780084";
-const GROUP: &str = "https://qm.qq.com/q/xMvpfXjdp8";
-const TELEGRAM: &str = "https://t.me/+CY1qB0Bj79A0YWU1";
+const SITE: &str = "https://zdrop.zclouddigitech.in/";
+const REPO: &str = "https://github.com/Shameer28tm/zdrop";
+/// The project Z Drop is a modified version of.
+const ORIGINAL: &str = "https://github.com/zheznanohana/nekodrop";
 
 fn url(path: &str) -> String {
     if path.starts_with("https://") {
@@ -166,11 +168,11 @@ fn project(art: &Art, github: bool, cx: &mut Context<Ui>) -> Div {
         (
             926_010,
             "about.repo",
-            "zheznanohana/nekodrop",
+            "Shameer28tm/zdrop",
             "",
             [
                 ("about.issues", "/issues"),
-                ("about.talk", "/discussions"),
+                ("about.license", "/blob/main/LICENSE"),
                 ("about.release", "/releases"),
             ],
         )
@@ -178,11 +180,11 @@ fn project(art: &Art, github: bool, cx: &mut Context<Ui>) -> Div {
         (
             926_020,
             "about.site",
-            "nekodrop.studiozhe.com",
+            "zdrop.zclouddigitech.in",
             SITE,
             [
                 ("about.download", "/releases/latest"),
-                ("", "/wiki"),
+                ("", "https://github.com/zheznanohana/nekodrop/wiki"),
                 ("about.history", "/blob/main/CHANGELOG.md"),
             ],
         )
@@ -274,7 +276,7 @@ impl Ui {
         };
         head = head
             .child(logo)
-            .child(strong(txt(80., 29., 102., "nekodrop", 19., INK)))
+            .child(strong(txt(80., 29., 102., "Z Drop", 19., INK)))
             .child(txt(184., 31., 140., nekodrop_core::APP_VERSION, 12., SUB))
             .child(forms::note(80., 47., 280., detail, status))
             .child(action)
@@ -334,7 +336,7 @@ impl Ui {
             (
                 "\u{e7ba}",
                 "about.bug",
-                "about.bugHint",
+                "about.logsHint",
                 "about.bugSend",
                 Feedback,
             ),
@@ -352,22 +354,15 @@ impl Ui {
                 "about.capture",
                 Logs,
             ),
-            (
-                "\u{e8bd}",
-                "about.qq",
-                "about.qqHint",
-                "about.joinQ",
-                Join(GROUP, "about.copyNumber", QQ),
-            ),
-            (
-                "\u{e724}",
-                "about.tg",
-                "about.tgHint",
-                "about.joinT",
-                Join(TELEGRAM, "about.copyLink", TELEGRAM),
-            ),
         ];
         let credits = [
+            (
+                "\u{e734}",
+                "about.based",
+                "about.basedHint",
+                "about.repo",
+                Open(ORIGINAL),
+            ),
             (
                 "\u{e8a5}",
                 "about.license",
@@ -392,20 +387,11 @@ impl Ui {
             *top += 38.;
             let mut group = forms::Group::new();
             for &(glyph, title, hint, key, action) in rows {
-                let mut desc = L::t(hint);
-                if let Join(_, _, QQ) = action {
-                    desc = format!("{QQ} · {desc}")
-                }
+                let desc = L::t(hint);
                 let label = L::t(key);
                 let w = button_width(cx, &label);
                 let x = forms::END - w;
-                let copy = if let Join(_, key, value) = action {
-                    let name = L::t(key);
-                    Some((button_width(cx, &name), name, value))
-                } else {
-                    None
-                };
-                let width = x - 74. - copy.as_ref().map_or(0., |(w, _, _)| w + 6.);
+                let width = x - 74.;
                 let desc = thai::wrap(cx, desc, width, 12.);
                 let detail = forms::height(cx, &desc, width);
                 let h = 44. + detail;
@@ -415,22 +401,11 @@ impl Ui {
                     .child(icon(40., h / 2., glyph, 16., SUB))
                     .child(strong(txt(60., 21., width, L::t(title), 13., INK)))
                     .child(forms::note(60., 33., width, detail, desc));
-                if let Some((width, name, value)) = copy {
-                    row = row.child(click(
-                        button(x - 6. - width, y, width, 32., name, false),
-                        id,
-                        cx,
-                        move |s, _, cx| {
-                            cx.write_to_clipboard(ClipboardItem::new_string(value.into()));
-                            s.prefs.message = L::t("plugin.copied");
-                        },
-                    ));
-                }
                 row = row.child(click(
-                    button(x, y, w, 32., label, matches!(action, Join(..))),
+                    button(x, y, w, 32., label, false),
                     id + 1,
                     cx,
-                    move |s, w, cx| action.run(s, w, cx),
+                    move |s, _, cx| action.run(s, cx),
                 ));
                 group.append(h, row);
                 id += 2;
@@ -459,15 +434,14 @@ enum Action {
     Feedback,
     Report,
     Logs,
-    Join(&'static str, &'static str, &'static str),
     Open(&'static str),
 }
 impl Action {
-    fn run(self, s: &mut Ui, w: &mut Window, cx: &mut Context<Ui>) {
+    fn run(self, s: &mut Ui, cx: &mut Context<Ui>) {
         match self {
-            Self::Join(path, ..) | Self::Open(path) => cx.open_url(&url(path)),
+            Self::Open(path) => cx.open_url(&url(path)),
+            Self::Feedback => cx.open_url(&url("/issues/new/choose")),
             _ if s.demo || s.live.is_none() => s.prefs.message = L::t("about.demo"),
-            Self::Feedback => feedback::open(s, w, cx),
             Self::Report => s.dispatch(live::Action::Report),
             Self::Logs => s.prefs.message = L::t(launch_logs()),
         }
@@ -511,14 +485,14 @@ mod tests {
         assert!(!landscape(teal).contains("var("));
         let svg = cat(teal);
         assert!(svg.contains("viewBox=\"-6 -6 44 44\""));
-        assert_eq!(svg.matches("r=\"1.34\"").count(), 2);
+        assert_eq!(svg.matches("r=\"1.34\"").count(), 1);
         assert!(svg.contains("#ffffff"));
         assert_ne!(svg, cat(rose));
     }
 
     #[::core::prelude::v1::test]
-    fn community_invites_are_not_repository_paths() {
-        for target in [SITE, GROUP, TELEGRAM] {
+    fn outside_links_are_not_repository_paths() {
+        for target in [SITE, ORIGINAL] {
             assert_eq!(url(target), target);
         }
         assert_eq!(url("/wiki"), format!("{REPO}/wiki"));

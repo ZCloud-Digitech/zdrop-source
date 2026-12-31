@@ -1,4 +1,5 @@
 # Builds every part of nekodrop, stages it in build\stage, and makes
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 # build\nekodrop-<version>-setup.exe with Inno Setup 6 (or a zip without it).
 #   radio\    nekodrop-radio.exe (Intel) + Intel firmware, nekodrop-radio-iwm.exe (Intel 8265/9260/9560),
 #             nekodrop-radio-rtl.exe (RTL8852CE), nekodrop-radio-rtw89.exe (RTL8922AE) + Realtek firmware,
@@ -348,7 +349,7 @@ if ($iscc) {
   if ($wpf) { $defines += '/DWpfRollback' }
   & $iscc @defines "$repo\installer\nekodrop.iss" | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed ($LASTEXITCODE)" }
-  $pattern = if ($wpf) { 'rollback-wpf-*-setup.exe' } else { 'nekodrop-*-setup.exe' }
+  $pattern = if ($wpf) { 'rollback-wpf-*-setup.exe' } else { 'zdrop-*-setup.exe' }
   Get-ChildItem "$repo\build\$pattern" | Select-Object Name, Length
 } else {
   $iss = "$repo\installer\nekodrop.iss"

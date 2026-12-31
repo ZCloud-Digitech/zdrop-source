@@ -1,5 +1,5 @@
 {
-  "productName": "NekoDrop",
+  "productName": "Z Drop",
   "version": "3.8.8",
   "identifier": "com.nekodrop.desktop",
   "build": { "frontendDist": "../../../ui/dist", "beforeBuildCommand": "npm --prefix ../../../ui run build" },

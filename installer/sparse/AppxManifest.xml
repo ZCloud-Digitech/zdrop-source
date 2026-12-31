@@ -18,8 +18,8 @@
   <Identity Name="nekodrop.shell" ProcessorArchitecture="neutral"
             Publisher="CN=nekodrop driver (signed on this PC)" Version="0.5.0.0" />
   <Properties>
-    <DisplayName>nekodrop</DisplayName>
-    <PublisherDisplayName>nekodrop project</PublisherDisplayName>
+    <DisplayName>Z Drop</DisplayName>
+    <PublisherDisplayName>Z Cloud Digitech</PublisherDisplayName>
     <Logo>Assets\logo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
   </Properties>
@@ -35,7 +35,7 @@
   </Capabilities>
   <Applications>
     <Application Id="nekodrop" Executable="nekodrop.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
-      <uap:VisualElements AppListEntry="none" DisplayName="nekodrop" Description="AirDrop for Windows"
+      <uap:VisualElements AppListEntry="none" DisplayName="Z Drop" Description="AirDrop for Windows"
                           BackgroundColor="transparent" Square150x150Logo="Assets\logo.png" Square44x44Logo="Assets\logo.png" />
       <Extensions>
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
@@ -61,7 +61,7 @@
         </uap:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:SurrogateServer DisplayName="nekodrop context menu">
+            <com:SurrogateServer DisplayName="Z Drop context menu">
               <com:Class Id="79AAAA41-782F-4AF2-B937-4A587C77FABE" Path="nekodrop-shell.dll" ThreadingModel="STA" />
             </com:SurrogateServer>
           </com:ComServer>

@@ -1,4 +1,5 @@
 # Builds the installer on a clean Windows machine with scripts\build-installer.ps1,
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 # has SignPath sign it, and uploads it as the "installer" artifact. A tag push
 # runs this through release.yml, which then publishes the release.
 #
@@ -591,7 +592,7 @@ jobs:
           if (!(Test-Path 'build\stage\nekodrop.exe') -or !(Test-Path 'build\stage\nekodrop-plugin-host.exe')) {
             throw 'Missing native client or plugin host'
           }
-          $setup = @(Get-ChildItem 'build\nekodrop-*-setup.exe' -File)
+          $setup = @(Get-ChildItem 'build\zdrop-*-setup.exe' -File)
           if ($setup.Count -ne 1 -or $setup[0].Length -lt 1) { throw 'Missing or ambiguous setup artifact' }
       - name: Build and sign the WinUSB driver package (RTL8832CU USB)
         if: github.ref != 'refs/heads/feat/rust-frontend-migration'
@@ -650,12 +651,12 @@ jobs:
           Remove-Item $root
       - name: SHA-256
         shell: pwsh
-        run: Get-ChildItem build\nekodrop-*-setup.exe | Get-FileHash -Algorithm SHA256 | Format-List
+        run: Get-ChildItem build\zdrop-*-setup.exe | Get-FileHash -Algorithm SHA256 | Format-List
       - uses: actions/upload-artifact@v4
         id: upload-unsigned
         with:
           name: installer-unsigned
-          path: build/nekodrop-*-setup.exe
+          path: build/zdrop-*-setup.exe
           if-no-files-found: error
       - name: Sign installer (SignPath)
         if: github.ref != 'refs/heads/feat/rust-frontend-migration' && env.SIGNPATH_API_TOKEN != ''
@@ -674,7 +675,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force build\out | Out-Null
-          $signed = @(Get-ChildItem build\signed\nekodrop-*-setup.exe -ErrorAction SilentlyContinue)
+          $signed = @(Get-ChildItem build\signed\zdrop-*-setup.exe -ErrorAction SilentlyContinue)
           if ($signed.Count -eq 1) {
             $sig = Get-AuthenticodeSignature $signed[0].FullName
             "signature: $($sig.Status), signer: $($sig.SignerCertificate.Subject)"
@@ -685,12 +686,12 @@ jobs:
             throw "SignPath returned $($signed.Count) installers"
           } else {
             '::warning::SIGNPATH_API_TOKEN is not set; the installer is not signed'
-            Copy-Item build\nekodrop-*-setup.exe build\out\
+            Copy-Item build\zdrop-*-setup.exe build\out\
             "signed=false" >> $env:GITHUB_OUTPUT
           }
-          Get-ChildItem build\out\nekodrop-*-setup.exe | Get-FileHash -Algorithm SHA256 | Format-List
+          Get-ChildItem build\out\zdrop-*-setup.exe | Get-FileHash -Algorithm SHA256 | Format-List
       - uses: actions/upload-artifact@v4
         with:
           name: installer
-          path: build/out/nekodrop-*-setup.exe
+          path: build/out/zdrop-*-setup.exe
           if-no-files-found: error

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Themed replacement for native confirmation dialogs, modelled on
 //! `app/client/ConfirmWindow.xaml`: a compact borderless card centred over the
 //! window that asked, with a title row, wrapped question text and a Cancel plus
@@ -117,7 +118,7 @@ fn show(
                 placement::place(win, rect);
             }
             placement::install_caption(win, false, false);
-            win.set_window_title("NekoDrop");
+            win.set_window_title("Z Drop");
             cx.new(move |cx| {
                 let focus = cx.focus_handle();
                 focus.focus(win,cx);
@@ -221,7 +222,7 @@ impl Render for Confirm {
                 title_x,
                 HEADER / 2.,
                 title_w,
-                "NekoDrop",
+                "Z Drop",
                 13.,
                 INK,
             )))

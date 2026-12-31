@@ -1,3 +1,4 @@
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 #[path = "notifications.rs"]
 mod notifications;
 use super::*;
@@ -876,7 +877,7 @@ impl Transfers {
                 );
             }
             "asked" => {
-                let sender = msg["sender"].as_str().unwrap_or("NekoDrop");
+                let sender = msg["sender"].as_str().unwrap_or("Z Drop");
                 let model = field(msg, "model");
                 let mut what = describe(msg);
                 if protocol == "quickshare" {
