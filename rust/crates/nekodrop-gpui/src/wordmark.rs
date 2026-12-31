@@ -129,6 +129,11 @@ fn active(devices: &[serde_json::Value]) -> Option<Mood> {
     }
 }
 
+/// Whether a transfer is running or waits for an answer.
+pub fn busy(devices: &[serde_json::Value]) -> bool {
+    active(devices).is_some()
+}
+
 /// Left and right openness, pupil half-width, gaze x and y, lid curve
 /// (1 asleep, -1 smiling) and squint.
 type Pose = [f32; 7];

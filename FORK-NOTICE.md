@@ -6,6 +6,7 @@ Z Drop is a modified version of [nekodrop](https://github.com/zheznanohana/nekod
 - Updates, bug reports and project links point to the Z Drop repository and website.
 - **Report bug** opens GitHub Issues. It no longer uploads diagnostics to the nekodrop server.
 - The nekodrop QQ and Telegram groups are no longer listed on the About page, which now credits nekodrop.
+- The home window asks at most once a day whether to follow Z Cloud Digitech on Instagram.
 - The README is new, and there is a website in `site/`.
 
 Program files, the Windows service, drivers, settings folders and the plugin store keep their nekodrop names, so existing plugins and upgrades keep working.
@@ -77,6 +78,7 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 
 - `.github/workflows/pages.yml`
 - `site/`
+- `rust/crates/nekodrop-gpui/src/follow.rs`
 - `FORK-NOTICE.md`
 - `CONTRIBUTING.md`
 - `SECURITY.md`

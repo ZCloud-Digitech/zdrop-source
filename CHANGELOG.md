@@ -6,6 +6,18 @@
 
 ---
 
+## v3.8.10 (Preview / 预览版)
+
+### 中文
+
+- **关注提醒**：主窗口每天最多询问一次是否在 Instagram 上关注我们；打开链接后不再出现。
+
+### English
+
+- **Follow reminder**: the home window asks at most once a day whether you want to follow us on Instagram, and stops once you open the link.
+
+---
+
 ## v3.8.9 (Preview / 预览版)
 
 ### 中文

@@ -30,6 +30,7 @@ mod receive;
 mod wordmark;
 mod plugin_views;
 mod confirm;
+mod follow;
 mod shop;
 mod skin;
 mod parts;

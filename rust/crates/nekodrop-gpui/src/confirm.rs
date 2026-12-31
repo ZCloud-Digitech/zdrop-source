@@ -24,6 +24,8 @@ struct Confirm {
     standalone: bool,
     text: String,
     primary: String,
+    /// A friendly request instead of a question that needs an answer.
+    invite: bool,
     on_ok: Option<OnOk>,
     focus: FocusHandle,
     done: bool,
@@ -62,6 +64,7 @@ pub fn open(
         Some((placement::handle(owner), owner.bounds())),
         text.into(),
         primary_label.into(),
+        false,
         Box::new(move |cx| {
             let _ = parent.update(cx, on_ok);
         }),
@@ -81,8 +84,18 @@ pub fn ask(
     for old in asked {
         let _ = old.update(cx, |c, w, _| c.cancel(w));
     }
-    show(cx, None, text.into(), primary_label.into(), Box::new(on_ok));
+    show(cx, None, text.into(), primary_label.into(), false, Box::new(on_ok));
     cx.activate(true);
+}
+
+/// A request the user can put off, with Later in place of Cancel.
+pub fn invite(
+    cx: &mut App,
+    text: impl Into<String>,
+    primary_label: impl Into<String>,
+    on_ok: impl FnOnce(&mut App) + 'static,
+) {
+    show(cx, None, text.into(), primary_label.into(), true, Box::new(on_ok));
 }
 
 fn show(
@@ -90,6 +103,7 @@ fn show(
     owner: Option<(isize, Bounds<Pixels>)>,
     text: String,
     primary: String,
+    invite: bool,
     on_ok: OnOk,
 ) {
     let text = thai::wrap(cx, text, BODY_W, 13.);
@@ -132,6 +146,7 @@ fn show(
                     standalone: handle == 0,
                     text,
                     primary,
+                    invite,
                     on_ok: Some(on_ok),
                     focus,
                     done: false,
@@ -172,9 +187,9 @@ impl Render for Confirm {
     fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         crate::LABEL_INDEX.with(|n| n.set(0));
         let h = f32::from(w.viewport_size().height);
-        let pill = L::t("dialog.ask");
+        let pill = L::t(if self.invite { "follow.title" } else { "dialog.ask" });
         let pill_w = (text_w(w, &pill, 10.5, FontWeight::SEMIBOLD) + 14.).ceil();
-        let cancel = L::t("set.cancel");
+        let cancel = L::t(if self.invite { "update.later" } else { "set.cancel" });
         let cancel_w = (text_w(w, &cancel, 12., FontWeight::NORMAL) + 30.)
             .ceil()
             .max(80.);

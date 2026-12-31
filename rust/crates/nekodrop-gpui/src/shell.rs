@@ -222,6 +222,7 @@ async fn drive(
     let mut prompt=None;
     let mut foreground = false;
     let mut main_was_open = false;
+    let mut follow = super::follow::Follow::load();
     let mut login: Option<(usize,Instant,u64)>=None;
     let mut main_closed = None;
     let mut panels: Vec<(AnyWindowHandle, isize)> = Vec::new();
@@ -454,6 +455,7 @@ async fn drive(
                         });
                     }
                 }
+                if ui.state.version != 0 { follow.tick(&ui.state.devices, cx); }
                 let now = crate::finder::is_open(cx) || cx
                     .windows()
                     .iter()
