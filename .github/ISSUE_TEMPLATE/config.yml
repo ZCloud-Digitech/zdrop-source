@@ -1,1 +1,9 @@
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 blank_issues_enabled: true
+contact_links:
+  - name: User guide
+    url: https://github.com/ZCloud-Digitech/zdrop/blob/HEAD/docs/USAGE.md
+    about: Setup, settings and everyday use
+  - name: Wi-Fi card list
+    url: https://github.com/ZCloud-Digitech/zdrop/blob/HEAD/docs/COMPATIBILITY.md
+    about: Check whether AirDrop works with your card

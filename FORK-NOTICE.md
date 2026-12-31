@@ -12,6 +12,8 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 
 ## Changed files
 
+- `.github/pull_request_template.md`
+- `.github/ISSUE_TEMPLATE/config.yml`
 - `.github/ISSUE_TEMPLATE/bug_report.yml`
 - `.github/ISSUE_TEMPLATE/new_card.yml`
 - `.github/workflows/build.yml`
@@ -72,3 +74,7 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `.github/workflows/pages.yml`
 - `site/`
 - `FORK-NOTICE.md`
+- `CONTRIBUTING.md`
+- `SECURITY.md`
+- `docs/banner.png`
+- `.github/ISSUE_TEMPLATE/feature_request.yml`
