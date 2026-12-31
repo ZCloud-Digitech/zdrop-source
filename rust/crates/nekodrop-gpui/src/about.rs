@@ -8,7 +8,7 @@ use std::sync::Arc;
 #[allow(dead_code)]
 mod feedback;
 const SITE: &str = "https://zdrop.zclouddigitech.in/";
-const REPO: &str = "https://github.com/Shameer28tm/zdrop";
+const REPO: &str = "https://github.com/ZCloud-Digitech/zdrop";
 /// The project Z Drop is a modified version of.
 const ORIGINAL: &str = "https://github.com/zheznanohana/nekodrop";
 
@@ -168,7 +168,7 @@ fn project(art: &Art, github: bool, cx: &mut Context<Ui>) -> Div {
         (
             926_010,
             "about.repo",
-            "Shameer28tm/zdrop",
+            "ZCloud-Digitech/zdrop",
             "",
             [
                 ("about.issues", "/issues"),

@@ -15,13 +15,13 @@ use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 pub const RELEASES_API: &str =
-    "https://api.github.com/repos/Shameer28tm/zdrop/releases?per_page=15";
-pub const RELEASES_ATOM: &str = "https://github.com/Shameer28tm/zdrop/releases.atom";
-pub const RELEASES_LATEST: &str = "https://github.com/Shameer28tm/zdrop/releases/latest";
-pub const TAG_URL_PREFIX: &str = "https://github.com/Shameer28tm/zdrop/releases/tag/";
+    "https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=15";
+pub const RELEASES_ATOM: &str = "https://github.com/ZCloud-Digitech/zdrop/releases.atom";
+pub const RELEASES_LATEST: &str = "https://github.com/ZCloud-Digitech/zdrop/releases/latest";
+pub const TAG_URL_PREFIX: &str = "https://github.com/ZCloud-Digitech/zdrop/releases/tag/";
 pub const DOWNLOAD_URL_PREFIX: &str =
-    "https://github.com/Shameer28tm/zdrop/releases/download/";
-pub const RELEASES_PAGE: &str = "https://github.com/Shameer28tm/zdrop/releases";
+    "https://github.com/ZCloud-Digitech/zdrop/releases/download/";
+pub const RELEASES_PAGE: &str = "https://github.com/ZCloud-Digitech/zdrop/releases";
 
 /// Public GitHub mirrors offered when github.com cannot deliver the installer bytes.
 /// The SHA-256 digest always comes from GitHub's release metadata, never from a mirror.
@@ -130,7 +130,7 @@ fn is_sha256_hex(s: &str) -> bool {
 
 /// Parses GitHub `/releases` JSON and returns the newest eligible installer release
 /// strictly newer than `current`. Never returns a release without a `sha256:` digest
-/// or a valid `github.com/Shameer28tm/zdrop/releases/download/` asset URL.
+/// or a valid `github.com/ZCloud-Digitech/zdrop/releases/download/` asset URL.
 pub fn parse_releases(
     json: &str,
     current: NumericVersion,
@@ -479,7 +479,7 @@ pub fn parse_atom_latest(atom_xml: &str, tag_url_prefix: &str) -> Option<(String
 
 /// Finds the first tag + release URL on the `/releases` HTML listing page.
 pub fn parse_releases_page_latest(html: &str, tag_url_prefix: &str) -> Option<(String, String)> {
-    let tag_re = Regex::new(r#"/Shameer28tm/zdrop/releases/tag/(v?\d+(?:\.\d+){1,3})""#).ok()?;
+    let tag_re = Regex::new(r#"/ZCloud-Digitech/zdrop/releases/tag/(v?\d+(?:\.\d+){1,3})""#).ok()?;
     let caps = tag_re.captures(html)?;
     let tag = caps[1].to_string();
     let url = format!("{tag_url_prefix}{tag}");
@@ -1142,33 +1142,33 @@ mod tests {
                 "tag_name": "v3.0.2-alpha",
                 "draft": false,
                 "prerelease": true,
-                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.2-alpha",
+                "html_url": "https://github.com/ZCloud-Digitech/zdrop/releases/tag/v3.0.2-alpha",
                 "assets": [{
                     "name": "zdrop-3.0.2-alpha-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.2-alpha/zdrop-3.0.2-alpha-setup.exe"
+                    "browser_download_url": "https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.0.2-alpha/zdrop-3.0.2-alpha-setup.exe"
                 }]
             },
             {
                 "tag_name": "v3.0.3",
                 "draft": false,
                 "prerelease": true,
-                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.3",
+                "html_url": "https://github.com/ZCloud-Digitech/zdrop/releases/tag/v3.0.3",
                 "assets": [{
                     "name": "zdrop-3.0.3-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.3/zdrop-3.0.3-setup.exe"
+                    "browser_download_url": "https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.0.3/zdrop-3.0.3-setup.exe"
                 }]
             },
             {
                 "tag_name": "v3.0.2",
                 "draft": false,
                 "prerelease": false,
-                "html_url": "https://github.com/Shameer28tm/zdrop/releases/tag/v3.0.2",
+                "html_url": "https://github.com/ZCloud-Digitech/zdrop/releases/tag/v3.0.2",
                 "assets": [{
                     "name": "zdrop-3.0.2-setup.exe",
                     "digest": format!("sha256:{sha}"),
-                    "browser_download_url": "https://github.com/Shameer28tm/zdrop/releases/download/v3.0.2/zdrop-3.0.2-setup.exe"
+                    "browser_download_url": "https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.0.2/zdrop-3.0.2-setup.exe"
                 }]
             }
         ])
@@ -1204,20 +1204,20 @@ mod tests {
 
     #[test]
     fn strip_xml_control_chars_and_expanded_assets_digest() {
-        let dirty = "<feed>\u{0001}<link href=\"https://github.com/Shameer28tm/zdrop/releases/tag/v3.2.4\"/></feed>";
+        let dirty = "<feed>\u{0001}<link href=\"https://github.com/ZCloud-Digitech/zdrop/releases/tag/v3.2.4\"/></feed>";
         let clean = strip_invalid_xml_chars(dirty);
         assert!(!clean.contains('\u{0001}'));
         assert_eq!(
             parse_atom_latest(dirty, TAG_URL_PREFIX),
             Some((
                 "v3.2.4".into(),
-                "https://github.com/Shameer28tm/zdrop/releases/tag/v3.2.4".into()
+                "https://github.com/ZCloud-Digitech/zdrop/releases/tag/v3.2.4".into()
             ))
         );
 
         let sha = "b".repeat(64);
         let html = format!(
-            r#"<ul><li><a href="/Shameer28tm/zdrop/releases/download/v3.2.4/zdrop-3.2.4-setup.exe">setup</a><span>sha256:{sha}</span></li></ul>"#
+            r#"<ul><li><a href="/ZCloud-Digitech/zdrop/releases/download/v3.2.4/zdrop-3.2.4-setup.exe">setup</a><span>sha256:{sha}</span></li></ul>"#
         );
         assert_eq!(
             digest_from_expanded_assets(&html, "zdrop-3.2.4-setup.exe"),

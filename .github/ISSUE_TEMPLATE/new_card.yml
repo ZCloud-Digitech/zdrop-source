@@ -1,3 +1,4 @@
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 name: New Wi-Fi card / 适配新网卡
 description: Ask for support for a Wi-Fi card that is not in the compatibility list, or help adapt one. / 申请适配兼容列表里没有的网卡，或一起适配。
 title: "[card] <model> (<VEN:DEV>)"
@@ -6,9 +7,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        No code required. [Offline Card Lab](https://github.com/zheznanohana/nekodrop/blob/main/docs/CARD-LAB.md) · 只提供硬件或测试也欢迎，无需提交代码。
-        Check [the compatibility list](https://github.com/zheznanohana/nekodrop/blob/main/docs/COMPATIBILITY.md) first. You can also adapt the card yourself with the `add-wifi-card` skill or the `wifi-card-adapter` agent in this repository ([how](https://github.com/zheznanohana/nekodrop/blob/main/README.md#adapt-your-wi-fi-card)).
-        先看[兼容列表](https://github.com/zheznanohana/nekodrop/blob/main/docs/COMPATIBILITY.zh-CN.md)。也可以用仓库里的 `add-wifi-card` 技能或 `wifi-card-adapter` agent 自己适配（[说明](https://github.com/zheznanohana/nekodrop/blob/main/docs/readme/README.zh-CN.md#自助适配网卡)）。
+        No code required. [Offline Card Lab](https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/CARD-LAB.md) · 只提供硬件或测试也欢迎，无需提交代码。
+        Check [the compatibility list](https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/COMPATIBILITY.md) first. You can also adapt the card yourself with the `add-wifi-card` skill or the `wifi-card-adapter` agent in this repository ([how](https://github.com/ZCloud-Digitech/zdrop/blob/main/README.md#adapt-your-wi-fi-card)).
+        先看[兼容列表](https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/COMPATIBILITY.zh-CN.md)。也可以用仓库里的 `add-wifi-card` 技能或 `wifi-card-adapter` agent 自己适配（[说明](https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/readme/README.zh-CN.md#自助适配网卡)）。
   - type: input
     id: hwid
     attributes:

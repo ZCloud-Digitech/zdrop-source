@@ -25,12 +25,12 @@ namespace NekoDrop;
 /// </summary>
 public static class Updater
 {
-    const string ReleasesApi = "https://api.github.com/repos/Shameer28tm/zdrop/releases?per_page=15";
-    const string ReleasesAtom = "https://github.com/Shameer28tm/zdrop/releases.atom";
-    const string ReleasesLatest = "https://github.com/Shameer28tm/zdrop/releases/latest";
-    const string TagUrlPrefix = "https://github.com/Shameer28tm/zdrop/releases/tag/";
-    const string DownloadUrlPrefix = "https://github.com/Shameer28tm/zdrop/releases/download/";
-    public const string ReleasesPage = "https://github.com/Shameer28tm/zdrop/releases";
+    const string ReleasesApi = "https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=15";
+    const string ReleasesAtom = "https://github.com/ZCloud-Digitech/zdrop/releases.atom";
+    const string ReleasesLatest = "https://github.com/ZCloud-Digitech/zdrop/releases/latest";
+    const string TagUrlPrefix = "https://github.com/ZCloud-Digitech/zdrop/releases/tag/";
+    const string DownloadUrlPrefix = "https://github.com/ZCloud-Digitech/zdrop/releases/download/";
+    public const string ReleasesPage = "https://github.com/ZCloud-Digitech/zdrop/releases";
 
     /// <summary>
     /// The public GitHub mirrors the source picker offers, in order ("镜像源 1",
@@ -164,7 +164,7 @@ public static class Updater
                 // An installer without a published digest is never run.
                 if (!digest.StartsWith("sha256:", StringComparison.Ordinal)) continue;
                 var url = (string?)a?["browser_download_url"] ?? "";
-                if (!url.StartsWith("https://github.com/Shameer28tm/zdrop/releases/download/", StringComparison.Ordinal)) continue;
+                if (!url.StartsWith("https://github.com/ZCloud-Digitech/zdrop/releases/download/", StringComparison.Ordinal)) continue;
                 if (best is null || v > best.Version)
                     best = new Release(v, tag, url, digest["sha256:".Length..].ToLowerInvariant(), preview, (string?)r["html_url"] ?? "");
             }

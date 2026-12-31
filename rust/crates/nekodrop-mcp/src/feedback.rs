@@ -3,7 +3,7 @@
 //! Drafts only. GitHub authentication and publishing stay with the client.
 use serde_json::{Value, json};
 
-const REPO: &str = "Shameer28tm/zdrop";
+const REPO: &str = "ZCloud-Digitech/zdrop";
 pub const QUESTION: &str =
     "你会用 GitHub 提交或补充 Issue 吗？请回答「会」「不会」或「暂不反馈」。";
 
@@ -98,7 +98,7 @@ mod tests {
     #[test]
     fn original_author() {
         let hash = "a".repeat(40);
-        let mut a = json!({"html_url":"https://github.com/Shameer28tm/zdrop/pull/15","number":15,"merged":true,"login":"contributor","user_type":"User","introducing_commit":hash,"merge_commit_sha":hash});
+        let mut a = json!({"html_url":"https://github.com/ZCloud-Digitech/zdrop/pull/15","number":15,"merged":true,"login":"contributor","user_type":"User","introducing_commit":hash,"merge_commit_sha":hash});
         assert!(
             credit(&a).unwrap()["reference"]
                 .as_str()

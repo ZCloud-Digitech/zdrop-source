@@ -12,6 +12,8 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 
 ## Changed files
 
+- `.github/ISSUE_TEMPLATE/bug_report.yml`
+- `.github/ISSUE_TEMPLATE/new_card.yml`
 - `.github/workflows/build.yml`
 - `.github/workflows/release.yml`
 - `CHANGELOG.md`

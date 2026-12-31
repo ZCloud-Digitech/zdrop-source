@@ -1262,7 +1262,7 @@ if ($card) {
   }
   if ($otherWireless.Count) {
     W ''
-    W 'Which cards nekodrop can support, and why: https://github.com/Shameer28tm/zdrop/blob/main/docs/HARDWARE.md'
+    W 'Which cards nekodrop can support, and why: https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/HARDWARE.md'
   }
 }
 if ($config) {
