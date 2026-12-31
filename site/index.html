@@ -101,7 +101,7 @@ ol p,.note{color:var(--quiet);max-width:52ch}
   <div class="lead">
     <h1>Drop files between your phone and your PC</h1>
     <p>AirDrop and Android sharing, on Windows.<br>No cable and no cloud.</p>
-    <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases">Download for Windows</a>
+    <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.8.10/zdrop-3.8.10-setup.exe">Download for Windows</a>
     <small>Free and open source. Windows 10 (2004 or later) and Windows 11, 64-bit.</small>
   </div>
 </div>
@@ -140,7 +140,7 @@ ol p,.note{color:var(--quiet);max-width:52ch}
   <section id="install" class="setup">
     <div>
       <h2>Ready in three steps</h2>
-      <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases">Download for Windows</a>
+      <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.8.10/zdrop-3.8.10-setup.exe">Download for Windows</a>
     </div>
     <div>
       <ol>
@@ -167,8 +167,8 @@ ol p,.note{color:var(--quiet);max-width:52ch}
 </footer>
 <script type="module" src="mark.js"></script>
 <script>
-// Point the download links straight at the newest installer. If GitHub does not
-// answer, they keep opening the releases page.
+// The download links in the page name one version; update them with each release.
+// This moves them to the newest installer when GitHub answers.
 fetch("https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=5")
   .then(r => r.ok ? r.json() : [])
   .then(list => {
