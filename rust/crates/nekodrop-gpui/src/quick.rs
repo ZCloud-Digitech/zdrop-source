@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 use super::*;
 use nekodrop_core::{l10n::L, relay::Relay, settings::Settings as Config};
 use serde_json::json;
@@ -167,9 +168,13 @@ impl Ui {
                 y += 32.;
                 continue;
             }
-            menu = menu.child(press(row.hover(|s|s.bg(rgb(TINT))), 71110 + i, cx, move |s, _, _| {
+            menu = menu.child(press(row.hover(|s|s.bg(rgb(TINT))), 71110 + i, cx, move |s, w, cx| {
                 if s.demo {
                     s.state.wifi["mode"] = json!(key)
+                } else if key != "off" && !on {
+                    confirm::open(cx, w, L::t("mode.wifiAsk"), L::t("mode.turnOn"), move |s, _| {
+                        s.dispatch(live::Action::Service(json!({"do":"mode","mode":key})))
+                    })
                 } else {
                     s.dispatch(live::Action::Service(json!({"do":"mode","mode":key})))
                 }

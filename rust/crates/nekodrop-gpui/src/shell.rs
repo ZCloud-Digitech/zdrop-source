@@ -307,7 +307,14 @@ async fn drive(
      l.send(Action::Settings(json!({"AutoAcceptMode":"off","Ask":true})))
  }
  }
- E::TraySelectMode(mode)=>l.send(Action::Service(json!({"do":"mode","mode":mode}))),
+ E::TraySelectMode(mode)=>{
+ let current=ui.state.wifi["mode"]==mode.as_str();
+ let set=Action::Service(json!({"do":"mode","mode":mode}));
+ if mode=="off" || current { l.send(set) } else {
+     let l=l.clone();
+     let _=cx.update(|cx|super::confirm::ask(cx,L::t("mode.wifiAsk"),L::t("mode.turnOn"),move |_|l.send(set)));
+ }
+ }
  E::DragFloatLookingChanged(on)=>{looking=on;l.send(Action::Look(visible||looking,visible))}
  E::DragFloatClear=>l.send(Action::Clear),
  E::DragFloatRemoveStaged(path)=>l.send(Action::Unstage(path)),

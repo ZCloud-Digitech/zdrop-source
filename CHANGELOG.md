@@ -6,6 +6,18 @@
 
 ---
 
+## v3.8.11 (Preview / 预览版)
+
+### 中文
+
+- **Wi-Fi**：新安装后 AirDrop 默认关闭，不会自动占用 Wi-Fi 网卡。开启 AirDrop 前会先说明 Wi-Fi 可能断开并询问。已保存的模式不变。
+
+### English
+
+- **Wi-Fi**: AirDrop is off after a new installation, so Z Drop no longer takes the Wi-Fi card by itself. Before you turn AirDrop on, it says that Wi-Fi can disconnect and asks you. A mode you already use stays as it is.
+
+---
+
 ## v3.8.10 (Preview / 预览版)
 
 ### 中文

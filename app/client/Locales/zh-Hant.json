@@ -434,6 +434,8 @@
   "mode.concurrent": "上網和 AirDrop 同時用",
   "mode.ondemand": "傳檔案時才開 AirDrop",
   "mode.off": "關閉 AirDrop",
+  "mode.wifiAsk": "要開啟 AirDrop 嗎？它會使用這台電腦的 Wi-Fi 網卡，AirDrop 執行時 Wi-Fi 可能會中斷，之後會自動恢復。關閉 AirDrop 後，Wi-Fi 不再受影響。",
+  "mode.turnOn": "開啟",
   "mode.off.hint": "正常上網，Apple 裝置看不到這台電腦",
   "mode.switching": "正在切換…",
   "mode.notSent": "無法傳送，請重試",

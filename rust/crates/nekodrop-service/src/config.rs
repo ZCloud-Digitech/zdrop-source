@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Machine-wide service settings, persisted as `service.json`.
 //!
 //! This mirrors `app/service/Config.cs`: a camel-case JSON document with
@@ -209,6 +210,23 @@ impl ServiceConfig {
         else { self.concurrent_opt_in_cards.remove(key) }
     }
 
+    /// Loads settings for the running service. Until the user has chosen a mode,
+    /// AirDrop stays off, so that a new installation (or a damaged settings file)
+    /// never takes the Wi-Fi card away from Windows by itself.
+    pub fn load_for_service(path: &Path) -> Self {
+        let mut cfg = Self::load(path);
+        let chosen = fs::read_to_string(path)
+            .ok()
+            .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+            .is_some_and(|v| {
+                ["mode", "Mode"].iter().any(|k| v[*k].as_str().and_then(NetMode::parse_wire).is_some())
+            });
+        if !chosen {
+            cfg.mode = NetMode::Off;
+        }
+        cfg
+    }
+
     /// Loads settings from `path`; any failure yields defaults.
     pub fn load(path: &Path) -> Self {
         fs::read_to_string(path)
@@ -344,6 +362,27 @@ mod tests {
             serde_json::from_str::<NetMode>("\"OFF\"").unwrap(),
             NetMode::Off
         );
+    }
+
+    #[test]
+    fn the_service_leaves_wifi_alone_until_a_mode_is_chosen() {
+        let dir = test_dir("first-run-mode");
+        let path = dir.path().join("service.json");
+        assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off);
+        for text in ["broken", "{}", r#"{"idleSeconds":47}"#] {
+            fs::write(&path, text).unwrap();
+            assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off, "{text}");
+        }
+        for (text, mode) in [
+            (r#"{"mode":"concurrent"}"#, NetMode::Concurrent),
+            (r#"{"Mode":"OnDemand"}"#, NetMode::OnDemand),
+        ] {
+            fs::write(&path, text).unwrap();
+            assert_eq!(ServiceConfig::load_for_service(&path).mode, mode);
+        }
+        let first = ServiceConfig { mode: NetMode::Off, ..ServiceConfig::default() };
+        first.save(&path).unwrap();
+        assert_eq!(ServiceConfig::load_for_service(&path).mode, NetMode::Off);
     }
 
     #[test]

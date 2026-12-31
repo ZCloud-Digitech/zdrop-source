@@ -434,6 +434,8 @@
   "mode.concurrent": "Wi-Fi と AirDrop を同時利用",
   "mode.ondemand": "共有するときだけ AirDrop",
   "mode.off": "AirDrop をオフ",
+  "mode.wifiAsk": "AirDrop をオンにしますか？この PC の Wi-Fi カードを使うため、AirDrop の動作中は Wi-Fi が切れることがあり、終わると元に戻ります。AirDrop をオフにすれば Wi-Fi には影響しません。",
+  "mode.turnOn": "オンにする",
   "mode.off.hint": "ネットは通常どおり。Apple デバイスからこの PC は見えません",
   "mode.switching": "切り替え中…",
   "mode.notSent": "送信できません。再試行してください。",

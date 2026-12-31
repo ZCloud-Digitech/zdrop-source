@@ -530,6 +530,8 @@ pub static STRINGS: &[(&str, &str, &str)] = &[
     ("mode.dedicated", "只用 AirDrop", "AirDrop only, no Wi-Fi"),
     ("mode.ondemand", "传文件时才开 AirDrop", "AirDrop only when sharing"),
     ("mode.off", "关闭 AirDrop", "AirDrop off"),
+    ("mode.wifiAsk", "要开启 AirDrop 吗？它会使用这台电脑的 Wi-Fi 网卡，AirDrop 运行时 Wi-Fi 可能会断开，之后会自动恢复。选择「关闭 AirDrop」后，Wi-Fi 不再受影响。", "Turn on AirDrop? It uses this PC’s Wi-Fi card, so Wi-Fi can disconnect while AirDrop runs and comes back afterwards. Choose “AirDrop off” at any time to leave Wi-Fi alone."),
+    ("mode.turnOn", "开启", "Turn on"),
     ("mode.off.hint", "正常上网，Apple 设备看不到这台电脑", "Wi-Fi as usual. Apple devices can’t see this PC"),
     ("mode.switching", "正在切换…", "Switching…"),
     ("mode.notSent", "未能发送，请重试", "Couldn’t send. Try again."),

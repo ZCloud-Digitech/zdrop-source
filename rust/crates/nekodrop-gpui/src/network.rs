@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 use super::*;
 use nekodrop_core::{l10n::L, trusted_senders};
 use serde_json::{Value, json};
@@ -162,7 +163,16 @@ impl Ui {
                 mode,
                 83100 + i,
                 cx,
-                move |s, _, _| s.prefs.network.mode = Some(i),
+                move |s, w, cx| {
+                    if on || mode == "off" {
+                        s.prefs.network.mode = Some(i);
+                    } else {
+                        confirm::open(cx, w, L::t("mode.wifiAsk"), L::t("mode.turnOn"), move |s, cx| {
+                            s.prefs.network.mode = Some(i);
+                            cx.notify();
+                        });
+                    }
+                },
             );
         }
         modes.height += 4.;

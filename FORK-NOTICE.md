@@ -7,6 +7,7 @@ Z Drop is a modified version of [nekodrop](https://github.com/zheznanohana/nekod
 - **Report bug** opens GitHub Issues. It no longer uploads diagnostics to the nekodrop server.
 - The nekodrop QQ and Telegram groups are no longer listed on the About page, which now credits nekodrop.
 - The home window asks at most once a day whether to follow Z Cloud Digitech on Instagram.
+- AirDrop is off after a new installation, and turning it on asks first because Wi-Fi can disconnect.
 - The README is new, and there is a website in `site/`.
 
 Program files, the Windows service, drivers, settings folders and the plugin store keep their nekodrop names, so existing plugins and upgrades keep working.
@@ -62,11 +63,15 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `rust/crates/nekodrop-gpui/src/confirm.rs`
 - `rust/crates/nekodrop-gpui/src/live/skins.rs`
 - `rust/crates/nekodrop-gpui/src/main.rs`
+- `rust/crates/nekodrop-gpui/src/network.rs`
 - `rust/crates/nekodrop-gpui/src/preferences.rs`
+- `rust/crates/nekodrop-gpui/src/quick.rs`
 - `rust/crates/nekodrop-gpui/src/shell.rs`
 - `rust/crates/nekodrop-gpui/src/wordmark.rs`
 - `rust/crates/nekodrop-mcp/Cargo.toml`
 - `rust/crates/nekodrop-mcp/src/feedback.rs`
+- `rust/crates/nekodrop-service/src/config.rs`
+- `rust/crates/nekodrop-service/src/lib.rs`
 - `rust/crates/nekodrop-win-shell/src/d2d.rs`
 - `rust/crates/nekodrop-win-shell/src/shell_reg.rs`
 - `rust/crates/nekodrop-win-shell/src/single_instance.rs`

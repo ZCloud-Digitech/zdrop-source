@@ -500,6 +500,8 @@
   "mode.dedicated": "AirDrop only, no Wi-Fi",
   "mode.ondemand": "AirDrop only when sharing",
   "mode.off": "AirDrop off",
+  "mode.wifiAsk": "Turn on AirDrop? It uses this PC’s Wi-Fi card, so Wi-Fi can disconnect while AirDrop runs and comes back afterwards. Choose “AirDrop off” at any time to leave Wi-Fi alone.",
+  "mode.turnOn": "Turn on",
   "mode.off.hint": "Wi-Fi as usual. Apple devices can’t see this PC",
   "mode.switching": "Switching…",
   "mode.notSent": "Couldn’t send. Try again.",

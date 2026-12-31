@@ -583,7 +583,7 @@ fn cmd_export_locale_source(path: &Path) -> std::process::ExitCode {
 
 fn cmd_selftest() -> std::process::ExitCode {
     nekodrop_transfer::time::register_exif_time_reader(nekodrop_media::exif::read_shooting_time);
-    if nekodrop_core::APP_VERSION != "3.8.10" {
+    if nekodrop_core::APP_VERSION != "3.8.11" {
         eprintln!("nekodrop-cli selftest failed: APP_VERSION");
         return std::process::ExitCode::FAILURE;
     }

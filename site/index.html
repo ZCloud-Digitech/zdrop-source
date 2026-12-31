@@ -65,6 +65,7 @@ ol li::before{content:counter(s);font:500 2.1rem/1 Outfit,system-ui,sans-serif;c
 ol h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
 ol p,.note{color:var(--quiet);max-width:52ch}
 .note{margin-top:4px;padding-left:3.2rem}
+.note+.note{margin-top:14px}
 
 .end{padding:clamp(80px,12vw,160px) var(--edge) 40px}
 .end h2{max-width:none}
@@ -146,8 +147,9 @@ ol p,.note{color:var(--quiet);max-width:52ch}
       <ol>
         <li><div><h3>Download the installer</h3><p>Its name ends in -setup.exe.</p></div></li>
         <li><div><h3>Run it</h3><p>Approve the administrator prompt. AirDrop needs a driver, which setup installs for you. If your Wi-Fi card can’t do AirDrop, setup installs the other ways to share.</p></div></li>
-        <li><div><h3>Share from your phone</h3><p>Open Z Drop on the PC, then choose the PC in your phone’s share sheet.</p></div></li>
+        <li><div><h3>Share from your phone</h3><p>Open Z Drop on the PC, then choose the PC in your phone’s share sheet. For an iPhone, iPad or Mac, turn on AirDrop in Z Drop first.</p></div></li>
       </ol>
+      <p class="note">AirDrop uses your PC’s Wi-Fi card. Wi-Fi can disconnect while AirDrop runs, and it comes back afterwards. AirDrop stays off until you turn it on.</p>
       <p class="note">Windows may warn that the publisher is unknown, because the installer isn’t code-signed yet. Only run a copy from this site or from the <a href="https://github.com/ZCloud-Digitech/zdrop/releases">Z Drop releases page</a>.</p>
     </div>
   </section>

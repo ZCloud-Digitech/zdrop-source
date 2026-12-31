@@ -499,6 +499,8 @@
   "mode.concurrent": "Wi-Fi та AirDrop разом",
   "mode.ondemand": "AirDrop під час обміну",
   "mode.off": "AirDrop вимкнено",
+  "mode.wifiAsk": "Увімкнути AirDrop? Він використовує Wi-Fi-карту цього ПК, тому під час роботи AirDrop Wi-Fi може вимикатися, а потім відновлюється. Вимкніть AirDrop будь-коли, щоб не зачіпати Wi-Fi.",
+  "mode.turnOn": "Увімкнути",
   "mode.off.hint": "Wi-Fi як зазвичай. Пристрої Apple не бачать цей ПК",
   "mode.switching": "Перемикання…",
   "mode.notSent": "Не вдалося надіслати. Спробуйте ще раз.",

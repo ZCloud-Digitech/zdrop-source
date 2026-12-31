@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 //! Rust microkernel daemon library for NekoDrop (`nekodrop-service`), shared by
 //! standalone `nekodrop-service` and the unified `nekodrop-engine` multi-call binary.
 
@@ -279,7 +280,7 @@ async fn run_service_loop(
     .await
     .map_err(std::io::Error::other)??;
     let cfg_path = default_config_path();
-    let cfg = ServiceConfig::load(&cfg_path);
+    let cfg = ServiceConfig::load_for_service(&cfg_path);
     let plugins = load_system_radio_plugins(&cfg);
     tracing::info!(
         "nekodrop-service (rust) starting: {} built-in profiles, {} radio plugin(s), {} broken",
