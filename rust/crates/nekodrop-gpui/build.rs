@@ -1,3 +1,4 @@
+// Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
 fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         const ICON: &str = "../../../app/assets/nekodrop.ico";
@@ -15,8 +16,9 @@ fn main() {
         use tauri_winres::{VersionInfo, WindowsResource};
         WindowsResource::new()
             .set_icon(ICON)
-            .set("ProductName", "nekodrop")
-            .set("FileDescription", "nekodrop")
+            .set("ProductName", "Z Drop")
+            .set("FileDescription", "Z Drop")
+            .set("CompanyName", "Z Cloud Digitech")
             .set("OriginalFilename", "nekodrop.exe")
             .set("FileVersion", version)
             .set("ProductVersion", version)

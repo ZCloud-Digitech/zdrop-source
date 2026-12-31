@@ -49,6 +49,7 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 - `rust/crates/nekodrop-desktop/src/desktop/store_shared.rs`
 - `rust/crates/nekodrop-desktop/src/desktop/transfers.rs`
 - `rust/crates/nekodrop-desktop/tauri.conf.json`
+- `rust/crates/nekodrop-gpui/build.rs`
 - `rust/crates/nekodrop-gpui/src/about.rs`
 - `rust/crates/nekodrop-gpui/src/accessibility.rs`
 - `rust/crates/nekodrop-gpui/src/confirm.rs`

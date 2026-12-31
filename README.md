@@ -1,6 +1,6 @@
 <p align="center"><img src="app/assets/nekodrop.png" width="112" alt=""></p>
 <h1 align="center">Z Drop</h1>
-<p align="center"><b>AirDrop and Android sharing for Windows, from Z Cloud Digitech.</b></p>
+<p align="center"><b>AirDrop and Android sharing for Windows, built by Z Cloud Digitech.</b></p>
 <p align="center"><a href="https://zdrop.zclouddigitech.in/">Website</a> · <a href="../../releases">Download</a> · <a href="docs/COMPATIBILITY.md">Wi-Fi card list</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 > **Z Drop is a modified version of [nekodrop](https://github.com/zheznanohana/nekodrop)** by [@zheznanohana](https://github.com/zheznanohana) and its [contributors](docs/CREDITS.md), who built the sharing engine and the Wi-Fi drivers. What Z Drop changes is listed in [FORK-NOTICE.md](FORK-NOTICE.md).

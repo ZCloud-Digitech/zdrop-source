@@ -277,7 +277,7 @@ impl Ui {
         head = head
             .child(logo)
             .child(strong(txt(80., 29., 102., "Z Drop", 19., INK)))
-            .child(txt(184., 31., 140., nekodrop_core::APP_VERSION, 12., SUB))
+            .child(txt(184., 31., 320., format!("{}  ·  Built by Z Cloud Digitech", nekodrop_core::APP_VERSION), 12., SUB))
             .child(forms::note(80., 47., 280., detail, status))
             .child(action)
             .child(link(
