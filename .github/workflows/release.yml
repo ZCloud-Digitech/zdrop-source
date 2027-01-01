@@ -106,7 +106,7 @@ jobs:
               sys.exit(f'CHANGELOG.md has no "## {tag} (...)" section')
           kind, body = m.group(1), m.group(2).strip() + '\n'
           # SignPath Foundation wants its code signing policy linked from the download page.
-          body += (f'\n[代码签名政策 / Code signing policy](https://github.com/{os.environ["GITHUB_REPOSITORY"]}'
+          body += (f'\n[代码签名政策 / Code signing policy](https://github.com/ZCloud-Digitech/zdrop'
                    '/blob/main/docs/CODE-SIGNING.md)\n')
           stable = kind.lower().startswith('stable')
           test = next((k for k in ('alpha', 'beta') if kind.lower().startswith(k)), None)
@@ -138,6 +138,25 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then flags+=(--verify-tag); else flags+=(--target "$GITHUB_SHA"); fi
           if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease --latest=false); else flags+=(--latest); fi
           gh release create "$TAG" dist/zdrop-*-setup.exe "${flags[@]}"
+      # This repository is private. People download from ZCloud-Digitech/zdrop, which
+      # gets the installer and, as GPL-2.0 requires, the complete source beside it.
+      # PUBLIC_RELEASE_TOKEN: fine-grained token for that repository, Contents: read and write.
+      - name: Publish to the public download repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          GH_REPO: ZCloud-Digitech/zdrop
+          TAG: ${{ needs.decide.outputs.tag }}
+          NAME: ${{ steps.notes.outputs.name }}
+          PRERELEASE: ${{ steps.notes.outputs.prerelease }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::$TAG is not public yet: PUBLIC_RELEASE_TOKEN is not set"; exit 0; fi
+          src="dist/zdrop-${TAG#v}-source.zip"
+          git archive --format=zip --prefix="zdrop-${TAG#v}-source/" -o "$src" HEAD
+          printf '\nThe complete source for this version is attached as `%s` (GPL-2.0).\n' "$(basename "$src")" >> notes.md
+          flags=(--target main --title "$NAME" --notes-file notes.md)
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease --latest=false); else flags+=(--latest); fi
+          gh release create "$TAG" dist/zdrop-*-setup.exe "$src" "${flags[@]}"
       - name: Archive download counts and keep the newest 5 non-Stable releases
         if: "!endsWith(needs.decide.outputs.tag, '-alpha')"
         shell: bash

@@ -83,7 +83,6 @@ Program files, the Windows service, drivers, settings folders and the plugin sto
 
 ## Added files
 
-- `.github/workflows/pages.yml`
 - `site/`
 - `site-src/`
 - `rust/crates/nekodrop-gpui/src/follow.rs`
