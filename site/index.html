@@ -37,10 +37,11 @@ p{margin:0}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px var(--edge)}
 header img{height:44px;width:auto;display:block}
 nav{display:flex;gap:28px}
-nav a{text-decoration:none;font-weight:500}
+nav a{text-decoration:none;font-weight:500;padding:11px 0}
 nav a:hover{text-decoration:underline}
-.lead{margin-top:auto;padding:0 var(--edge) clamp(28px,5vh,56px);max-width:calc(45rem + var(--edge))}
+.lead{margin-top:auto;padding:0 var(--edge) clamp(28px,5vh,56px);max-width:calc(45rem + 2*var(--edge))}
 h1{font-size:clamp(2.7rem,6.1vw,5.9rem)}
+@media(min-width:861px){h1{max-width:min(49vw,45rem)}}
 .lead p{margin:26px 0 30px;font-size:1.2rem;line-height:1.5;color:#cdd0d6;max-width:38ch}
 .lead small{display:block;margin-top:16px;font-size:.95rem;color:var(--dim)}
 
@@ -48,6 +49,14 @@ h1{font-size:clamp(2.7rem,6.1vw,5.9rem)}
 .day section{padding:clamp(72px,11vw,150px) var(--edge)}
 .day section+section{padding-top:0}
 h2{font-size:clamp(2.1rem,4.6vw,4.2rem);max-width:16ch}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);align-items:center;gap:48px clamp(32px,7vw,120px)}
+.watch video{display:block;width:100%;max-width:390px;height:auto;aspect-ratio:9/16;border-radius:30px;background:var(--black);box-shadow:0 40px 90px rgba(20,24,32,.28)}
+.watch p{margin-top:24px;max-width:42ch;font-size:1.15rem}
+.watch small{display:block;margin-top:20px;font-size:.95rem;color:var(--quiet);max-width:46ch}
+.lang{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.lang button{font:700 1rem "Familjen Grotesk","Nirmala UI",system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #8d9199;background:none;color:var(--ink);cursor:pointer}
+.lang button:hover{border-color:var(--ink)}
+.lang [aria-pressed=true]{background:var(--black);border-color:var(--black);color:var(--white)}
 .phones{margin-top:clamp(32px,5vw,64px);border-bottom:1px solid #b9bcc3}
 details{border-top:1px solid #b9bcc3}
 summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0;cursor:pointer;list-style:none;font:500 clamp(1.45rem,3vw,2.5rem)/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.03em;color:var(--quiet);transition:color .15s}
@@ -71,23 +80,45 @@ ol p,.note{color:var(--quiet);max-width:52ch}
 .end h2{max-width:none}
 .end .about{margin-top:32px;max-width:60ch;font-size:1.15rem;color:#cdd0d6}
 .end .about+.about{margin-top:14px}
-.links{display:flex;flex-wrap:wrap;gap:12px 32px;margin:44px 0 clamp(60px,9vw,120px);padding:0;list-style:none;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:2px 32px;margin:36px 0 clamp(60px,9vw,120px);padding:0;list-style:none;font-weight:500}
+.links a{display:inline-block;padding:11px 0}
 .legal{color:var(--dim);font-size:.92rem;max-width:92ch}
 .legal+.legal{margin-top:8px}
 
 @media(max-width:860px){
   #mark,.still{height:62svh;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
   .still{object-position:72% 50%}
+  .hero{min-height:0}
   .lead{padding-top:54svh;margin-top:0}
   header{padding-top:18px;padding-bottom:18px;position:relative}
   header+.lead{margin-top:-80px}
   nav{gap:20px}nav .wide{display:none}
   .lead p{margin:18px 0 24px;font-size:1.1rem}
-  .setup{grid-template-columns:1fr}
+  .setup{grid-template-columns:minmax(0,1fr)}
+  .watch{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px}
   .day{border-radius:26px 26px 0 0}
   summary{flex-direction:column;gap:6px}
   summary span{text-align:left}
 }
+@media(max-width:640px){
+  .watch{grid-template-columns:minmax(0,1fr)}
+  .watch video{margin:0 auto}
+}
+/* Small phones, and phones held sideways. */
+@media(max-width:860px) and (max-height:640px){
+  #mark,.still{top:30px;height:46svh}
+  .lead{padding-top:38svh}
+  h1{font-size:2.3rem}
+}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+  #mark,.still{top:0;height:100%;transform:translateX(25%);-webkit-mask-image:none;mask-image:none}
+  header+.lead{margin-top:auto}
+  .lead{padding-top:0;padding-bottom:22px;max-width:60%}
+  .lead p{margin:12px 0 16px}
+  .lead small{margin-top:10px}
+}
+/* Keeps lines from drifting apart on very wide screens. */
+@media(min-width:1700px){:root{--edge:max(72px,calc((100vw - 1560px)/2))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -97,7 +128,7 @@ ol p,.note{color:var(--quiet);max-width:52ch}
   <canvas id="mark" role="img" aria-label="The Zdrop mark in polished steel, with files travelling along it in both directions"></canvas>
   <header>
     <a href="#top"><img src="wordmark.svg" alt="Z Drop" width="121" height="44"></a>
-    <nav aria-label="Main"><a class="wide" href="#phones">Your phone</a><a href="#install">Install</a></nav>
+    <nav aria-label="Main"><a class="wide" href="#video">Video</a><a class="wide" href="#phones">Your phone</a><a href="#install">Install</a></nav>
   </header>
   <div class="lead">
     <h1>Drop files between your phone and your PC</h1>
@@ -108,6 +139,19 @@ ol p,.note{color:var(--quiet);max-width:52ch}
 </div>
 
 <main class="day">
+  <section id="video" class="watch">
+    <div>
+      <h2>See it work in one minute</h2>
+      <p>Drop a file on a device, accept one from a phone, and find it again later.</p>
+      <div class="lang" role="group" aria-label="Video language">
+        <button type="button" data-video="demo-en.mp4" data-label="Z Drop product video, English voice with captions" aria-pressed="true">English voice</button>
+        <button type="button" lang="ta" data-video="demo-ta.mp4" data-label="Z Drop product video, Tamil text and music" aria-pressed="false">தமிழ் எழுத்து</button>
+      </div>
+      <small>The app screens are redrawn for the video. Music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
+    </div>
+    <video id="demo" src="demo-en.mp4" poster="demo.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Z Drop product video, English voice with captions"></video>
+  </section>
+
   <section id="phones">
     <h2>Which phone do you have?</h2>
     <div class="phones">
@@ -169,6 +213,14 @@ ol p,.note{color:var(--quiet);max-width:52ch}
 </footer>
 <script type="module" src="mark.js"></script>
 <script>
+// Each language is its own video. Picking one starts it.
+document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
+  const v = document.querySelector("#demo");
+  document.querySelectorAll("[data-video]").forEach(o => o.setAttribute("aria-pressed", o === b));
+  v.src = b.dataset.video;
+  v.setAttribute("aria-label", b.dataset.label);
+  v.play().catch(() => {});
+}));
 // The download links in the page name one version; update them with each release.
 // This moves them to the newest installer when GitHub answers.
 fetch("https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=5")
