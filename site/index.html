@@ -211,8 +211,8 @@ ol p,.note{color:var(--quiet);max-width:52ch}
   </ul>
   <p class="legal">Z Drop is provided without warranty. It is not affiliated with or endorsed by Apple, Google, Microsoft, Huawei, Xiaomi, OPPO or any other company named here. AirDrop, iPhone, iPad and Mac are trademarks of Apple Inc.</p>
 </footer>
-<script type="module" src="mark.js"></script>
-<script>
+<!-- data-cfasync keeps Cloudflare Rocket Loader from delaying the buttons. -->
+<script data-cfasync="false">
 // Each language is its own video. Picking one starts it.
 document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
   const v = document.querySelector("#demo");
@@ -231,5 +231,6 @@ fetch("https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=5")
   })
   .catch(() => {});
 </script>
+<script data-cfasync="false" type="module" src="mark.js"></script>
 </body>
 </html>
